@@ -1,0 +1,9 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 100, "send": "D 30 0"}
+{"at": 300, "send": "X"}
+{"expect": "^E ESTOP src=app$", "within": 100}
+{"expect": "^T .*\\bm=ESTOP .*\\bv=0\\b", "within": 300}
+{"at": 700, "send": "D 0 0"}
+{"expect": "^T .*\\bm=MAN ", "within": 300}

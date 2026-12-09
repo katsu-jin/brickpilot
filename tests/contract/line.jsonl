@@ -1,0 +1,5 @@
+{"world": {"walls": "arena3m", "lines": [{"points": [[0, -22], [1200, -22]], "width": 20}], "patches": [{"box": [700, -40, 800, 60], "color": "GREEN", "r": 40}]}}
+{"at": 0, "host": true}
+{"at": 100, "send": "A LINE L"}
+{"expect": "^E AUTO_START name=LINE$", "within": 50}
+{"expect": "^E AUTO_DONE name=LINE reason=color$", "within": 15000}

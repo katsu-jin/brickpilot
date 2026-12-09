@@ -1,0 +1,20 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 100, "send": "Q"}
+{"expect": "^E ERR code=unknown_cmd cmd=Q$", "within": 100}
+{"at": 200, "send": "D 1"}
+{"expect": "^E ERR code=bad_args cmd=D$", "within": 100}
+{"at": 300, "send": "D a b"}
+{"expect": "^E ERR code=bad_args cmd=D$", "within": 100}
+{"at": 400, "send": "C nope 1"}
+{"expect": "^E ERR code=bad_args cmd=C$", "within": 100}
+{"at": 500, "send": "C hz 99"}
+{"expect": "^K hz=20$", "within": 100}
+{"at": 600, "send": "C slow 50"}
+{"expect": "^K slow=120$", "within": 100}
+{"at": 700, "send": "C lcol PINK"}
+{"expect": "^E ERR code=bad_args cmd=C$", "within": 100}
+{"at": 800, "send": "W this line is far too long for the forty eight byte limit"}
+{"expect": "^E ERR code=line_too_long cmd=-$", "within": 100}
+{"at": 900, "send": "Z"}
+{"expect": "^E ZEROED$", "within": 100}

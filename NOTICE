@@ -1,0 +1,20 @@
+Brickpilot
+Copyright (c) 2026 katsu-jin. Code licensed under the MIT License (see LICENSE).
+
+LDraw parts
+  app/public/models/mule.mpd and mule-colours.ldr embed part, primitive and colour
+  files from the LDraw.org Parts Library (https://library.ldraw.org), licensed under
+  CC BY 2.0 and CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The
+  individual authors are listed in each file of the library, which is downloaded by
+  `make design-setup` (tools/cad/fetch_ldraw.py). The packed copy drops the per-file
+  author and licence lines to save size; this notice credits them.
+
+Parts lists
+  design/inventory/45678-1.csv and 45681-1.csv are built from Rebrickable set
+  inventories (https://rebrickable.com) by tools/cad/fetch_inventory.py.
+
+Trademarks
+  LEGO, the LEGO logo and SPIKE are trademarks of the LEGO Group. This project is
+  made for LEGO SPIKE Prime. It is not made, sponsored or endorsed by the LEGO Group.
+  Pybricks is a separate project (https://pybricks.com); this project runs on its
+  firmware and is not affiliated with it.

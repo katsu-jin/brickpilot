@@ -1,0 +1,14 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 100, "send": "D 50 0"}
+{"at": 350, "send": "H", "every": 250, "until": 1500}
+{"expect": "^T .* v=[1-9]\\d* ", "within": 800}
+{"at": 1500, "send": "S"}
+{"expect": "^T .* v=0 ", "within": 800}
+{"at": 2500, "send": "D 0 50"}
+{"at": 2750, "send": "H", "every": 250, "until": 3500}
+{"expect": "^T .* w=[1-9]\\d* ", "within": 800}
+{"at": 3500, "send": "D 0 0"}
+{"expect": "^T .* w=0 ", "within": 800}
+{"absent": "^E (LINK_LOST|ERR)", "within": 1000}

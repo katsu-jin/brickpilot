@@ -1,0 +1,12 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 100, "send": "D 40 0"}
+{"at": 350, "send": "H", "every": 250, "until": 2500}
+{"at": 600, "tilt": [40, 0]}
+{"expect": "^E TILT p=4\\d q=0$", "within": 300}
+{"expect": "^E ESTOP src=tilt$", "within": 50}
+{"expect": "^T .* m=ESTOP .* v=0 .*f=T", "within": 1000}
+{"at": 2000, "tilt": [0, 0]}
+{"at": 2100, "send": "D 0 0"}
+{"expect": "^T .* m=MAN .*f=-$", "within": 300}

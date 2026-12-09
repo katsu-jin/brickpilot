@@ -1,0 +1,32 @@
+[project]
+name = "brickpilot"
+version = "0.0.0"
+description = "Brickpilot tooling: hub bundler, linter, Pybricks mock, hub simulator"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+  "mpy-cross>=1.23",
+  "websockets>=12",
+]
+hw = [
+  "pybricksdev>=2.3.2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["app", "hub", "design"]
+# hub/ is Pybricks MicroPython, checked by tools/lint_hub.py (T1.3), not by ruff.
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# %-formatting is the house style in hub code (no f-strings on the hub); allow it everywhere.
+ignore = ["UP031"]

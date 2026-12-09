@@ -1,0 +1,11 @@
+{"world": {"walls": "arena3m", "segments": [[500, -400, 500, 400]]}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 100, "send": "D 60 0"}
+{"at": 350, "send": "H", "every": 250, "until": 9000}
+{"expect": "^T .* f=[A-Z]*G", "within": 6000}
+{"expect": "^E OBSTACLE d=\\d+$", "within": 6000}
+{"expect": "^T .* v=0 .*f=[A-Z]*O", "within": 1000}
+{"absent": "^E OBSTACLE", "within": 1000}
+{"at": 8000, "send": "D -60 0"}
+{"expect": "^T .* v=-\\d+ ", "within": 600}

@@ -1,0 +1,44 @@
+/* "Bench logbook" (redesign, 5 Dec 2026; supersedes 04-APP §9's dark palette).
+   Engineering-pad paper, blue-black ink, one margin red for STOP, the guard's stop band,
+   events and errors. Rules and type only: no cards. */
+:root {
+  color-scheme: light;
+
+  --ground: #e9ece3;
+  --panel: #e9ece3;
+  --panel-2: #dde2d6;
+  --line: #c6ccbf;
+  --ink: #1d2333;
+  --muted: #596170;
+  --accent: #1d2333;
+  --accent-ink: #e9ece3;
+  --margin: #c22f26;
+
+  --ok: #1d7a50;
+  --warn: #9a5507;
+  --danger: #c22f26;
+  --info: #2a55a8;
+
+  --touch: 48px;
+  --estop: 56px;
+  --gutter: 64px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5rem;
+  --t-2xl: 2rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 160ms;
+}

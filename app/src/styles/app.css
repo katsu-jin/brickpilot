@@ -1,0 +1,4395 @@
+/* Brickpilot: instrument panel, mobile first (390×844 portrait, 844×390 landscape). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--t-md) / 1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  caret-color: var(--ink);
+  scrollbar-color: var(--line) transparent;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+h2 {
+  margin: 0 0 var(--s3);
+  font-size: var(--t-lg);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 var(--s4);
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.9em;
+  color: var(--ink);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- shell ---------- */
+.app {
+  display: grid;
+  grid-template: 'top' auto 'ban' auto 'main' minmax(0, 1fr) 'nav' auto / minmax(0, 1fr);
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  overflow: hidden;
+}
+
+.topbar {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-left: auto;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  min-width: 0;
+  padding: 0 var(--s3);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-align: left;
+  transition: border-color var(--fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .pill:hover {
+    border-color: var(--muted);
+  }
+}
+
+.pill-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.pill-name {
+  font-weight: 600;
+  font-size: var(--t-sm);
+}
+
+.pill-state {
+  overflow: hidden;
+  font-size: var(--t-xs);
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.pill-ok .dot {
+  background: var(--ok);
+}
+
+.pill-busy .dot {
+  background: var(--info);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.pill-bad {
+  border-color: color-mix(in srgb, var(--danger) 60%, var(--line));
+}
+
+.pill-bad .dot {
+  background: var(--danger);
+}
+
+.pill-bad .pill-state {
+  color: var(--margin);
+}
+
+.pill-demo {
+  color: var(--info);
+  font-weight: 600;
+}
+
+.battery {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+
+.battery-low {
+  color: var(--warn);
+}
+
+.battery-critical {
+  color: var(--danger);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+@media (hover: hover) {
+  .icon-btn:hover {
+    background: var(--panel-2);
+  }
+}
+
+/* You are here: the gear stays inked while Settings is open. */
+.icon-btn[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ground);
+}
+
+.estop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--estop);
+  min-width: 96px;
+  padding: 0 var(--s4);
+  background: var(--danger);
+  color: #fff;
+  border: 2px solid #9e241d;
+  border-radius: var(--radius);
+  font-weight: 800;
+  font-size: var(--t-md);
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgb(120 30 24 / 0.25);
+  transition:
+    transform 80ms var(--ease-out),
+    background var(--fast);
+}
+
+@media (hover: hover) {
+  .estop:hover {
+    background: #ad2921;
+  }
+}
+
+.estop:active {
+  transform: scale(0.96);
+  background: #9e241d;
+}
+
+.estop:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* ---------- banners ---------- */
+.banners {
+  grid-area: ban;
+}
+
+.banners:empty {
+  display: none;
+}
+
+.banner {
+  margin: var(--s2) var(--s3) 0;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-sm);
+  font-size: var(--t-sm);
+}
+
+.banner-danger {
+  background: color-mix(in srgb, var(--danger) 16%, var(--ground));
+  border: 1px solid color-mix(in srgb, var(--danger) 55%, transparent);
+}
+
+.banner-warn {
+  background: color-mix(in srgb, var(--warn) 14%, var(--ground));
+  border: 1px solid color-mix(in srgb, var(--warn) 50%, transparent);
+}
+
+/* ---------- drive ---------- */
+.drive {
+  grid-area: main;
+  display: grid;
+  grid-template:
+    'strip strip' auto
+    'thumbs thumbs' auto
+    'stick lift' minmax(0, 1fr) / minmax(0, 1fr) auto;
+  min-height: 0;
+}
+
+.drive .strip {
+  grid-area: strip;
+}
+
+.drive .thumbs {
+  grid-area: thumbs;
+}
+
+.drive .stick-wrap {
+  grid-area: stick;
+}
+
+.drive .lift-col {
+  grid-area: lift;
+}
+
+/* 16 px between the stick's foot (Gamepad) and the lift column (Claw): half from each side. */
+.drive:has(.lift-col) .stick-wrap {
+  padding-right: var(--s2);
+}
+
+.drive .lift-col {
+  padding-left: var(--s2);
+}
+
+/* Short portrait (a phone browser with its bars): the lift column shows where the lift is and what
+   the claw holds, so the readout line drops them and the stick keeps its room. */
+@media (orientation: portrait) and (max-height: 760px) {
+  .drive:has(.lift-col) .readline .rl-lift,
+  .drive:has(.lift-col) .readline .rl-claw {
+    display: none;
+  }
+
+  /* The distance lane becomes an ordinary lane (label | trace | value, the note under them), so
+     its trace row's height goes to the stick and the lift rail. */
+  .drive:has(.lift-col) .lane-hero {
+    grid-template:
+      'label trace value' auto
+      'label note note' auto / calc(var(--gutter) + 12px) minmax(0, 1fr) auto;
+    align-items: center;
+    padding-top: var(--s1);
+  }
+
+  .drive:has(.lift-col) .lane-hero .lane-trace {
+    padding: var(--s1) 0 0;
+  }
+
+  .drive:has(.lift-col) .lane-hero .trace {
+    height: 40px;
+  }
+
+  .drive:has(.lift-col) .lane-hero .lane-value {
+    align-items: flex-end;
+    padding: 0 var(--s4) 0 var(--s3);
+  }
+
+  .drive:has(.lift-col) .lane-hero .lane-note {
+    padding: 0 var(--s4) var(--s2) 4px;
+  }
+
+  .drive:has(.lift-col) .readline {
+    padding-block: var(--s2);
+  }
+
+  .drive:has(.lift-col) .lift-col {
+    padding-top: var(--s1);
+  }
+
+  .drive .claw-btn {
+    min-height: var(--touch);
+  }
+}
+
+/* Beside the lift column, Tilt | S T | Gamepad stay within the stick's width (never tighter than
+   the three need), S over T centred under it, so Gamepad keeps clear of the claw. */
+@media (orientation: portrait) {
+  .drive:has(.lift-col) .stick-foot {
+    width: min(100%, max(min(100cqw - 24px, 100cqh - 84px, 340px), 232px));
+  }
+}
+
+.drive:has(.lift-col) .stick-readout {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: center; /* the block centres under the stick; values stay left in fixed 4ch */
+  gap: 0;
+  width: max-content;
+  max-width: 64px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* A build with neither lift nor claw: the stick takes the whole width. */
+.drive:not(:has(.lift-col)) .stick-wrap {
+  grid-column: 1 / -1;
+}
+
+/* ---------- strip-chart lanes (Drive and Sensors) ----------
+   gutter label | margin rule | trace | live value. The red rule sits at the Console's x, so one
+   spine runs through every screen; each trace starts on it. */
+.strip,
+.lanes,
+.sheet-rows,
+.status-line {
+  background: linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 /
+    1px 100%;
+}
+
+.lane {
+  display: grid;
+  grid-template:
+    'label trace value' auto
+    'label note note' auto / calc(var(--gutter) + 12px) minmax(0, 1fr) 8rem;
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.lane-label {
+  grid-area: label;
+  margin: 0;
+  padding: 0 var(--s2) 0 var(--s3);
+  color: var(--muted);
+  font: 600 var(--t-xs) / 1.2 var(--font);
+}
+
+.lane-trace {
+  grid-area: trace;
+  min-width: 0;
+  padding: 6px var(--s3) 6px 0;
+}
+
+.lane-value {
+  grid-area: value;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 0;
+  padding-right: var(--s4);
+  text-align: right;
+}
+
+/* Under the trace, from the rule: a long note wraps instead of printing over the trace. */
+.lane-note {
+  grid-area: note;
+  min-width: 0;
+  margin-top: -2px;
+  padding: 0 var(--s4) 6px 4px;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 1.25;
+}
+
+.v {
+  color: var(--ink);
+  font-size: var(--t-lg);
+  font-weight: 650;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.v small {
+  margin-left: 2px;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+/* Pitch and roll pairs: the letter, a hair, the number; a clear gap between the pairs. */
+.tilt-pair {
+  display: inline-flex;
+  gap: var(--s2);
+}
+
+.tilt-pair small {
+  margin: 0 2px 0 0;
+}
+
+.v.is-word {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.v small.deg {
+  margin-left: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.v.is-ok,
+.tone-ok .v {
+  color: var(--ok);
+}
+
+.tone-stop .lane-label,
+.tone-stop .lane-note {
+  color: var(--margin);
+  font-weight: 700;
+}
+
+.tone-warn .lane-label,
+.tone-warn .lane-note {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.zone-clear {
+  color: var(--ink);
+}
+
+/* Guard slowing: the value stays ink; the lane's label and note carry the red. */
+.zone-slow {
+  color: var(--ink);
+}
+
+.zone-stop {
+  color: var(--margin);
+}
+
+.zone-none {
+  color: var(--muted);
+}
+
+.trace {
+  display: block;
+  width: 100%;
+  height: var(--h);
+  overflow: visible;
+}
+
+.trace-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A second series (roll) stays in ink, told apart by the dash, not a colour. */
+.trace-line-2 {
+  stroke-dasharray: 4 3;
+}
+
+.trace-tick {
+  stroke: var(--margin);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.trace-axis {
+  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.trace-rule {
+  stroke: color-mix(in srgb, var(--ink) 22%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The guard's stop band is the trace's red floor; the slow band a faint ink wash. */
+.band-stop {
+  fill: color-mix(in srgb, var(--margin) 17%, transparent);
+}
+
+.band-slow {
+  fill: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.floor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  flex: none;
+  width: 20px;
+  height: 8px;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgb(29 35 51 / 0.35);
+}
+
+/* Drive's distance lane: value line on top, a full-width trace under it. */
+.lane-hero {
+  grid-template:
+    'label value note' auto
+    '. trace trace' auto / calc(var(--gutter) + 12px) auto minmax(0, 1fr);
+  align-items: baseline;
+  padding-top: var(--s3);
+  border-bottom-color: var(--line);
+}
+
+.lane-hero .lane-value {
+  align-items: flex-start;
+  padding: 0 var(--s3);
+}
+
+.lane-hero .lane-note {
+  align-self: baseline;
+  margin: 0;
+  padding: 0 var(--s4) 0 0;
+  text-align: right;
+}
+
+/* Drive's speed lane fills landscape's right column; portrait keeps the room for the stick. */
+.lane-drive-speed {
+  display: none;
+}
+
+.lane-hero .v {
+  font-size: var(--t-2xl);
+  letter-spacing: -0.02em;
+}
+
+.lane-hero .lane-trace {
+  padding: var(--s2) var(--s4) var(--s3) 0;
+}
+
+/* One ruled line, read left to right: label, then value, like an entry in the log. */
+.readline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s4);
+  margin: 0;
+  padding: var(--s3) var(--s4) var(--s3) calc(var(--gutter) + 12px + var(--s3));
+  border-bottom: 1px solid var(--line);
+}
+
+.readline div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.readline dt {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.readline dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.readline .v {
+  font-size: var(--t-md);
+}
+
+/* ---------- joystick ---------- */
+.stick-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end; /* thumb zone */
+  gap: var(--s3);
+  min-height: 0;
+  padding: var(--s3) var(--s3) var(--s4);
+  container-type: size;
+}
+
+.stick {
+  --size: min(100cqw - 24px, 100cqh - 64px, 340px);
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--panel-2);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stick-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+
+.ring-front {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 2;
+  transition: stroke var(--fast) var(--ease-out);
+}
+
+.guard-slow .ring-front {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.guard-stop .ring-front {
+  stroke: var(--margin);
+  stroke-width: 3;
+}
+
+.ring-mid {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 20%, transparent);
+  stroke-width: 0.5;
+  stroke-dasharray: 1.5 2;
+}
+
+.ticks {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+
+/* The drive vector: a hairline from centre to the knob while held. */
+.stick-vec {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow:
+    inset 0 0 0 5px #2c3448,
+    0 6px 14px rgb(29 35 51 / 0.28);
+  transition:
+    transform 220ms var(--ease-out),
+    scale var(--fast) var(--ease-out),
+    box-shadow var(--fast) var(--ease-out);
+}
+
+.knob.held {
+  scale: 1.06;
+  box-shadow:
+    inset 0 0 0 5px #2c3448,
+    0 10px 24px rgb(29 35 51 / 0.34);
+  transition:
+    scale var(--fast) var(--ease-out),
+    box-shadow var(--fast) var(--ease-out);
+}
+
+.stick.is-off {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stick-readout {
+  display: flex;
+  gap: var(--s4);
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.stick-readout b {
+  display: inline-block;
+  min-width: 4ch;
+  margin-left: 0.1em; /* with the space: ~0.35em after the S / T label */
+  color: var(--ink);
+  font-weight: 650;
+  text-align: left;
+}
+
+/* ---------- connect sheet (non-modal: E-STOP stays live) ---------- */
+dialog.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10;
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100dvh - 72px);
+  margin: 0 auto;
+  padding: var(--s3) var(--s5) calc(var(--s5) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--panel-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 28px rgb(29 35 51 / 0.18);
+}
+
+dialog.sheet:focus-visible {
+  outline: none;
+}
+
+.sheet[open] {
+  animation: sheet-in 240ms var(--ease-out);
+}
+
+.sheet-grip {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto var(--s4);
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.sheet-close {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  border-color: transparent;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-top: var(--s2);
+}
+
+.sheet-body h2 {
+  padding-right: var(--touch);
+}
+
+.sheet-body p {
+  margin-bottom: var(--s2);
+}
+
+.sheet-body .err {
+  color: var(--margin);
+}
+
+.hint {
+  font-size: var(--t-sm);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s1) var(--s4);
+  margin: 0 0 var(--s3);
+  font-size: var(--t-sm);
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 var(--s4);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition:
+    background var(--fast),
+    transform 80ms var(--ease-out);
+}
+
+.btn:active,
+.icon-btn:active,
+.stepper button:active:not(:disabled),
+.seg button:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: #2c3448;
+  }
+}
+
+.btn-quiet {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+@media (hover: hover) {
+  .btn-quiet:hover {
+    background: var(--panel);
+  }
+}
+
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  color: var(--ink);
+}
+
+.spinner {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- landscape gamepad: stick under the left thumb, readouts right ---------- */
+@media (orientation: landscape) and (max-height: 540px) {
+  .stick-wrap {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    padding-bottom: var(--s2); /* the foot clears the bottom edge like the thumb row */
+  }
+
+  .strip {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+  }
+
+  .estop {
+    min-width: 120px;
+  }
+}
+
+/* ---- bottom nav (04-APP §5) */
+.tabs {
+  grid-area: nav;
+  display: flex;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  border: 0;
+  background: transparent;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+  transition: color var(--fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--ink);
+  }
+}
+
+.tab[aria-current='page'] {
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 2px 0 var(--ink);
+}
+
+/* ---- sensors (04-APP §5.2) */
+.sensors {
+  grid-area: main;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+
+.link-btn {
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--s3);
+  min-height: 44px;
+  margin: 0;
+  max-width: none;
+  padding: var(--s2) var(--s4) var(--s2) calc(var(--gutter) + 12px + var(--s3));
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.status-mode {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.status-flag {
+  color: var(--margin);
+  font-weight: 700;
+}
+
+.lane-axis {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 calc(8rem + var(--s3)) 0 calc(var(--gutter) + 12px);
+  padding: 4px 0 var(--s3);
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.absent {
+  margin: 0;
+  padding: var(--s3) 0 var(--s3) var(--s3);
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.sheet-rows {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template: 'label body' auto / calc(var(--gutter) + 12px) minmax(0, 1fr);
+  align-items: start;
+  padding: var(--s3) var(--s4) var(--s3) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.row-body {
+  grid-area: body;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+  min-width: 0;
+  padding-left: var(--s3);
+}
+
+.tone-warn .lane-label,
+.tone-warn .row-note b {
+  color: var(--warn);
+}
+
+.tone-ok .lane-label {
+  color: var(--ok);
+}
+
+.row-note,
+.row-foot {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.row .lane-label {
+  padding-top: 4px;
+}
+
+.row .absent {
+  padding: 0;
+}
+
+.row-foot {
+  flex-basis: 100%;
+  font-size: var(--t-xs);
+}
+
+.heading-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.dial {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}
+
+.dial.is-off {
+  opacity: 0.4;
+}
+
+.dial-rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.dial-tick {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.dial-north {
+  stroke: var(--margin);
+  stroke-width: 2;
+}
+
+.needle {
+  fill: var(--ink);
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px var(--s3);
+  margin: 0;
+  font-size: var(--t-sm);
+}
+
+.pairs dt {
+  color: var(--muted);
+}
+
+.pairs dd {
+  margin: 0;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.ports {
+  flex-basis: 100%;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ports li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto 20px;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 32px;
+  font-size: var(--t-sm);
+}
+
+.ports li + li {
+  border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+
+.port-letter {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.port-dev {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-empty .port-letter,
+.is-empty .port-dev {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.port-role {
+  color: var(--muted);
+}
+
+.cal {
+  display: grid;
+  place-items: center;
+  grid-column: 4;
+}
+
+.cal-ok {
+  color: var(--ok);
+}
+
+.cal-fail {
+  color: var(--margin);
+}
+
+.cal-skip {
+  color: var(--muted);
+}
+
+.raw {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 2px var(--s3);
+  margin: 0;
+  font: 400 var(--t-xs) / 1.6 var(--mono);
+}
+
+.raw div {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+
+.raw dt {
+  color: var(--muted);
+}
+
+.raw dt::after {
+  content: '=';
+}
+
+.raw dd {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    translate: 0 24px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Short landscape: tabs become a left rail (after the base rules so they win). */
+@media (orientation: landscape) and (max-height: 540px) {
+  .app {
+    /* Banners sit beside the rail, so four tabs still fit under a banner. */
+    grid-template: 'top top' auto 'nav ban' auto 'nav main' minmax(0, 1fr) / auto minmax(0, 1fr);
+  }
+
+  .tabs {
+    flex-direction: column;
+    justify-content: flex-start;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+    padding: var(--s2) 0;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    width: 72px;
+    min-height: 64px;
+  }
+
+  .drive {
+    grid-template:
+      'stick strip lift' minmax(0, 1fr)
+      'stick thumbs lift' auto / minmax(0, 0.8fr) minmax(0, 1fr) auto;
+  }
+
+  /* The column always fits its height: the distance trace takes up whatever room is left, so the
+     E-STOP banner shrinks it and a tall screen grows it, with no clipped rows or empty band. */
+  .drive .strip {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-left: 1px solid var(--line);
+    overflow-y: auto;
+  }
+
+  .drive .strip > * {
+    flex: none;
+  }
+
+  .drive .lane-hero {
+    flex: 1 1 0;
+    min-height: 120px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .drive .lane-hero .lane-trace {
+    align-self: stretch;
+    min-height: 0;
+  }
+
+  .drive .lane-hero .trace {
+    height: 100%;
+    min-height: 32px;
+  }
+
+  .drive .lane-drive-speed {
+    display: grid;
+  }
+
+  .readline .rl-speed {
+    display: none;
+  }
+
+  /* Lanes left, the ruled rows right; each column scrolls on its own. */
+  .sensors {
+    display: grid;
+    grid-template: 'status status' auto 'lanes rows' minmax(0, 1fr) / minmax(0, 1.2fr) minmax(
+        0,
+        1fr
+      );
+    overflow: hidden;
+  }
+
+  .status-line {
+    grid-area: status;
+  }
+
+  .lanes {
+    grid-area: lanes;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sheet-rows {
+    grid-area: rows;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* ---- console (04-APP §5.5) */
+.console {
+  grid-area: main;
+  display: grid;
+  grid-template:
+    'filters' auto
+    'log' minmax(0, 1fr)
+    'live' auto
+    'send' auto
+    'band' auto / minmax(0, 1fr);
+  min-height: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.con-filters {
+  grid-area: filters;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0 var(--s2) 0 var(--s2);
+  border-bottom: 1px solid var(--line);
+}
+
+.con-filter-words {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.con-filter {
+  flex: none;
+  min-height: var(--touch);
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 600 var(--t-sm) / 1 var(--font);
+  text-underline-offset: 7px;
+  text-decoration-thickness: 2px;
+  transition: color var(--fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .con-filter:hover {
+    color: var(--ink);
+  }
+}
+
+.con-filter[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration-line: underline;
+}
+
+.con-copy {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 var(--t-sm) / 1 var(--font);
+}
+
+@media (hover: hover) {
+  .con-copy:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+}
+
+.con-copy:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.con-log-wrap {
+  grid-area: log;
+  position: relative;
+  min-height: 0;
+}
+
+/* The margin rule: one red hairline down the page, between the time gutter and the entries. */
+.con-log {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column-reverse;
+  background: linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 /
+    1px 100%;
+}
+
+.con-log:focus-visible,
+main.sensors:focus-visible,
+.sensors .lanes:focus-visible,
+.sensors .sheet-rows:focus-visible {
+  outline-offset: -2px;
+}
+
+.con-list {
+  margin: 0;
+  padding: var(--s2) 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.con-row,
+.con-live {
+  display: grid;
+  grid-template-columns: var(--gutter) 22px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 3px var(--s4) 3px 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 26px;
+}
+
+.con-row + .con-row {
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+
+.con-time {
+  padding-left: var(--s3);
+  color: var(--muted);
+  font: 500 var(--t-xs) / 1 var(--font);
+}
+
+.con-mark {
+  align-self: start;
+  margin-top: 2px;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  background: var(--ground);
+  color: var(--muted);
+}
+
+.con-text {
+  padding-left: var(--s2);
+  font: 400 var(--t-sm) / 1.45 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.k-sent .con-mark,
+.k-sent .con-line {
+  color: var(--ink);
+}
+
+.k-sent .con-line {
+  font-weight: 600;
+}
+
+.con-count {
+  color: var(--muted);
+  font: 500 var(--t-xs) / 1 var(--font);
+}
+
+.k-event .con-mark,
+.k-event .con-line {
+  color: var(--margin);
+}
+
+.k-event .con-line {
+  font-weight: 700;
+}
+
+.k-reply .con-line {
+  color: var(--ink);
+}
+
+.k-log .con-line {
+  color: var(--muted);
+}
+
+.k-void .con-mark {
+  color: var(--margin);
+}
+
+.k-void .con-line {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--margin);
+}
+
+.con-why {
+  display: block;
+  color: var(--margin);
+  font: 500 var(--t-xs) / 1.4 var(--font);
+}
+
+.con-empty {
+  margin: auto 0 var(--s4);
+  padding: 0 var(--s4) 0 calc(var(--gutter) + 30px);
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: var(--t-sm);
+  text-wrap: pretty;
+}
+
+.con-latest {
+  position: absolute;
+  right: var(--s3);
+  bottom: var(--s3);
+  min-height: 40px;
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font: 600 var(--t-sm) / 1 var(--font);
+  box-shadow: 0 3px 10px rgb(29 35 51 / 0.25);
+}
+
+.con-live {
+  grid-area: live;
+  background: var(--panel-2);
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+
+.con-live .con-mark {
+  background: var(--panel-2);
+  color: var(--ink);
+}
+
+.con-live .con-time {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.con-live .con-text {
+  font-size: var(--t-xs);
+  line-height: 18px;
+}
+
+.con-live .con-line {
+  color: var(--muted);
+}
+
+.con-quiet {
+  color: var(--muted);
+  font-family: var(--font);
+}
+
+.con-send {
+  grid-area: send;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--s2);
+  padding: var(--s2) var(--s3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.con-input {
+  min-width: 0;
+  height: var(--touch);
+  padding: 0 var(--s3);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: #f3f5ee;
+  color: var(--ink);
+  font: 400 var(--t-md) / 1 var(--mono);
+}
+
+.con-input::placeholder {
+  color: var(--muted);
+  font-family: var(--font);
+}
+
+.con-input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.con-input[aria-invalid='true'] {
+  border-color: var(--margin);
+}
+
+.con-send-btn {
+  min-width: 80px;
+  height: var(--touch);
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--ground);
+  font: 700 var(--t-md) / 1 var(--font);
+  transition:
+    transform 80ms var(--ease-out),
+    opacity var(--fast);
+}
+
+@media (hover: hover) {
+  .con-send-btn:hover:not(:disabled) {
+    background: #2b3349;
+  }
+}
+
+.con-send-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.con-send-btn:disabled {
+  opacity: 0.4;
+}
+
+.con-hint {
+  grid-column: 1 / -1;
+  min-height: 20px;
+  margin: 2px 0 var(--s1);
+  padding-left: 2px;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 18px;
+}
+
+.con-hint-bad {
+  color: var(--margin);
+  font-weight: 600;
+}
+
+/* Link panel: one solid ink field, the logbook's cover board. */
+.con-band {
+  grid-area: band;
+  background: var(--ink);
+  color: var(--ground);
+  padding: var(--s2) var(--s3);
+}
+
+.con-band dl {
+  display: grid;
+  margin: 0;
+  gap: var(--s2);
+}
+
+.con-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.con-about {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: var(--s2) !important;
+  padding-top: var(--s2);
+  border-top: 1px solid rgb(233 236 227 / 0.16);
+}
+
+.con-band dt {
+  color: #a7aebd;
+  font-size: var(--t-xs);
+  line-height: 16px;
+}
+
+.con-band dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.con-stats dd {
+  font-size: var(--t-lg);
+  line-height: 28px;
+}
+
+.con-about dd {
+  font-size: var(--t-sm);
+  line-height: 20px;
+}
+
+/* Short landscape: log left; send line and link panel in a right column. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .console {
+    grid-template:
+      'filters filters' auto
+      'log send' auto
+      'log band' minmax(0, 1fr)
+      'live band' auto / minmax(0, 1fr) minmax(260px, 0.42fr);
+  }
+
+  .con-send {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding-top: var(--s3);
+  }
+
+  .con-band {
+    align-self: stretch;
+    overflow-y: auto;
+  }
+
+  .con-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .con-stats dd {
+    font-size: var(--t-md);
+    line-height: 22px;
+  }
+}
+
+/* ---- settings (04-APP §5.6): groups by when a change takes effect, on the red spine.
+   gutter label | margin rule | rows. A 2 px ink rule opens each group. */
+.settings {
+  grid-area: main;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 /
+    1px 100%;
+}
+
+.settings-title {
+  margin: 0;
+  padding: var(--s5) var(--s4) var(--s4) calc(var(--gutter) + 12px + var(--s3));
+  font-size: var(--t-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.set-group {
+  display: grid;
+  grid-template: 'label body' auto / calc(var(--gutter) + 12px) minmax(0, 1fr);
+  margin-bottom: var(--s5);
+}
+
+.set-group-label {
+  grid-area: label;
+  margin: 0;
+  padding: var(--s3) var(--s2) 0 var(--s3);
+  color: var(--ink);
+  font: 700 var(--t-xs) / 1.25 var(--font);
+}
+
+.set-group-label small {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.set-body {
+  grid-area: body;
+  min-width: 0;
+  padding: 0 var(--s4) 0 var(--s3);
+  border-top: 2px solid var(--ink);
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 56px;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+/* A live setting and its receipt share one rule, the one under the receipt. */
+.set-row:has(+ .receipt) {
+  border-bottom: 0;
+}
+
+.set-label {
+  min-width: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.set-label small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+/* The line a live setting sent and the hub's K reply: protocol text, so mono. */
+.receipt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  margin: 0;
+  padding: 6px 0 var(--s3);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  font-size: var(--t-xs);
+}
+
+.receipt code {
+  font: var(--t-xs) / 1.4 var(--mono);
+  color: var(--muted);
+}
+
+.receipt code:first-child {
+  color: var(--ink);
+}
+
+/* When the reply landed: wall-clock time at the right edge, like the Console's time gutter. */
+.receipt-at {
+  margin-left: auto;
+  color: var(--muted);
+  font: 500 var(--t-xs) / 1.4 var(--font);
+}
+
+/* Ink-in: a fresh K reply lands as wet ink, sharp and dark, then dries to pencil grey. */
+.receipt .receipt-fresh {
+  animation: receipt-ink 1.2s var(--ease-out);
+}
+
+@keyframes receipt-ink {
+  from {
+    color: var(--ink);
+    filter: blur(1.2px);
+    opacity: 0.35;
+  }
+  25% {
+    color: var(--ink);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.receipt .receipt-clamped {
+  color: var(--margin);
+  font-weight: 700;
+}
+
+.receipt-off,
+.receipt-wait {
+  color: var(--muted);
+}
+
+.set-stack {
+  display: grid;
+  gap: var(--s2);
+  padding-top: var(--s3);
+}
+
+/* Segmented radio group: Slow / Normal / Turbo. */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.seg button {
+  display: grid;
+  place-content: center;
+  min-height: var(--touch);
+  padding: 4px var(--s2);
+  border: 0;
+  background: transparent;
+  font-weight: 650;
+  line-height: 1.15;
+  transition:
+    background var(--fast) var(--ease-out),
+    color var(--fast) var(--ease-out);
+}
+
+.seg button + button {
+  border-left: 1px solid var(--ink);
+}
+
+.seg button small {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .seg button:hover {
+    background: var(--panel-2);
+  }
+}
+
+.seg button[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.seg button[aria-checked='true'] small {
+  color: color-mix(in srgb, var(--accent-ink) 75%, transparent);
+}
+
+.seg button:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--ink);
+}
+
+.seg button[aria-checked='true']:focus-visible {
+  outline-color: var(--accent-ink);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .stepper button:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+}
+
+.stepper button:disabled {
+  color: var(--line);
+  cursor: default;
+}
+
+.stepper output {
+  min-width: 3.5rem;
+  text-align: center;
+}
+
+/* Switch: the whole row is the control. */
+.set-switch {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background: transparent;
+  text-align: left;
+}
+
+.set-switch:focus-visible {
+  outline-offset: -2px;
+}
+
+.switch {
+  flex: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  transition: background var(--fast) var(--ease-out);
+}
+
+.switch span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    transform var(--fast) var(--ease-out),
+    background var(--fast) var(--ease-out);
+}
+
+.set-switch[aria-checked='true'] .switch {
+  background: var(--ink);
+}
+
+.set-switch[aria-checked='true'] .switch span {
+  background: var(--accent-ink);
+  transform: translateX(20px);
+}
+
+/* Range sliders: label and value on one line, the rail under them. */
+.set-slider {
+  display: grid;
+  grid-template: 'label value' auto 'input input' auto / minmax(0, 1fr) auto;
+  align-items: baseline;
+  padding-top: var(--s3);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.set-slider .set-label {
+  grid-area: label;
+}
+
+.set-slider .v {
+  grid-area: value;
+}
+
+.set-slider input {
+  grid-area: input;
+  width: 100%;
+  height: var(--touch);
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.set-slider input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.set-slider input::-moz-range-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+.set-slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.set-slider input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.set-slider input:focus-visible {
+  outline-offset: 0;
+}
+
+/* Stick response curve: thumb travel → forward speed, axes in ink, deadzone tinted. */
+.curve {
+  margin: var(--s3) 0 0;
+}
+
+.curve svg {
+  display: block;
+  width: 100%;
+  height: 112px;
+  border-left: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  overflow: visible;
+}
+
+.curve-dead {
+  fill: var(--panel-2);
+}
+
+.curve-ref {
+  stroke: var(--muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve-half {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 4px 0 var(--s2);
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.curve-note {
+  color: var(--ink);
+}
+
+.set-action .set-btn {
+  width: auto;
+  flex: none;
+  min-width: 112px;
+}
+
+.about {
+  margin: 0;
+  padding: var(--s2) 0 var(--s4);
+}
+
+.about div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 6px 0;
+  font-size: var(--t-sm);
+}
+
+.about dt {
+  color: var(--muted);
+}
+
+.about dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Landscape: Now and Next connect left, This phone and App right; each column scrolls. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .settings {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    overflow: hidden;
+  }
+
+  /* The title's rule is the edge each column scrolls under. */
+  .settings-title {
+    padding-top: var(--s3);
+    padding-bottom: var(--s3);
+    font-size: var(--t-xl);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .set-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .set-col {
+    min-height: 0;
+    padding-top: var(--s3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* The spine runs down the left column only; the right column heads its groups in line. */
+  .set-col + .set-col {
+    border-left: 1px solid var(--line);
+    background: var(--ground);
+  }
+
+  /* The 2 px ink rule opens the group above its in-line label, so both columns' opening rules
+     share one y. */
+  .set-col + .set-col .set-group {
+    grid-template: 'label' auto 'body' auto / minmax(0, 1fr);
+    margin-left: var(--s4);
+    border-top: 2px solid var(--ink);
+  }
+
+  .set-col + .set-col .set-group-label {
+    display: flex;
+    gap: var(--s2);
+    padding: var(--s2) 0;
+  }
+
+  .set-col + .set-col .set-body {
+    padding-left: 0;
+    border-top: 0;
+  }
+}
+
+/* Narrow phones: the gear took the room, so the battery shows its icon (fill level) and keeps the
+   percentage for screen readers; Sensors → Battery has the number. */
+@media (max-width: 400px) {
+  .battery .num {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- T5.5: the stick's foot, the tilt pad, the landscape thumb cluster ---------- */
+/* Under the stick: Tilt | S T | Gamepad. Each button sits under its thumb's edge of the ring. */
+.stick-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  max-width: 400px;
+}
+
+.foot-start {
+  justify-self: start;
+}
+
+.foot-end {
+  justify-self: end;
+}
+
+.foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch);
+  padding: 0 var(--s3);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: 600 var(--t-sm) / 1 var(--font);
+  white-space: nowrap;
+  transition:
+    background var(--fast) var(--ease-out),
+    border-color var(--fast) var(--ease-out),
+    color var(--fast) var(--ease-out);
+}
+
+/* Hover tint only where hover is real: on touch it sticks after the tap. */
+@media (hover: hover) {
+  .foot-btn:hover {
+    background: var(--panel-2);
+  }
+}
+
+.foot-btn:active {
+  scale: 0.98;
+}
+
+/* Tilt on: inked like the gear while Settings is open. */
+.foot-btn[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ground);
+}
+
+.foot-btn[aria-busy='true'] {
+  color: var(--muted);
+}
+
+.foot-btn:focus-visible {
+  outline-color: var(--ink);
+}
+
+.foot-btn[aria-pressed='true']:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Why tilt or the gamepad cannot run here, in grey words. Portrait always keeps the line, so
+   the stick never moves under a held thumb when the 4 s gamepad hint clears (Joystick reads the
+   ring's rect on every move). */
+.foot-say {
+  min-height: 1lh;
+  margin: calc(var(--s2) * -1) 0 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+.stick-wrap .stick {
+  --size: min(100cqw - 24px, 100cqh - 84px, 340px);
+}
+
+/* Short landscape: Tilt and its notes stay in the stick's foot (the line stays reserved, so the
+   stick never resizes); the gamepad hint is moot there (already sideways). */
+@media (orientation: landscape) and (max-height: 540px) {
+  .pad-say {
+    font-size: var(--t-xs);
+  }
+}
+
+/* The tilt pad wears the stick's face plus a level: a faint deadzone disc at the centre and a
+   bubble that sits where the command puts it. Hollow while waiting, inked while held. */
+.ring-dead {
+  fill: color-mix(in srgb, var(--ink) 6%, transparent);
+  stroke: color-mix(in srgb, var(--ink) 35%, transparent);
+  stroke-width: 0.5;
+}
+
+.tilt-pad {
+  cursor: pointer;
+}
+
+.bubble {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24%;
+  height: 24%;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ground) 70%, transparent);
+  transition:
+    transform 90ms linear,
+    background var(--fast) var(--ease-out),
+    box-shadow var(--fast) var(--ease-out);
+}
+
+.bubble.held {
+  background: var(--ink);
+  box-shadow:
+    inset 0 0 0 4px #2c3448,
+    0 6px 14px rgb(29 35 51 / 0.28);
+}
+
+.level-ticks {
+  stroke-width: 0.8;
+}
+
+/* Just below the dashed ring, clear of the bubble at rest and at full reverse tilt (its lower
+   edge reaches ~86 %). */
+.pad-say {
+  position: absolute;
+  top: 87%;
+  right: 0;
+  left: 0;
+  margin: 0;
+  color: var(--muted);
+  font: 600 var(--t-sm) / 1.2 var(--font);
+  text-align: center;
+  pointer-events: none;
+}
+
+.tilt-pad.is-held .pad-say {
+  color: var(--margin);
+}
+
+/* The Top speed row, on the lanes' spine: gutter label | margin rule | Slow Normal Turbo | Guard.
+   Above the stick in portrait, under the lanes in landscape. */
+.thumbs {
+  display: grid;
+  grid-template-columns: calc(var(--gutter) + 12px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) var(--s4) var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 /
+    1px 100%;
+}
+
+.thumbs .lane-label {
+  grid-area: auto;
+}
+
+.thumbs .seg {
+  max-width: 320px;
+  margin-left: var(--s1);
+}
+
+/* The collision guard: a shield. On is the quiet default (solid shield); off is the state to
+   notice (hollow shield, umber), and the distance note says "guard off". */
+.guard-btn {
+  color: var(--ink);
+  transition: background var(--fast) var(--ease-out);
+}
+
+.icon-btn.guard-btn[aria-pressed='true'] {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.guard-btn[aria-pressed='true'] svg path {
+  fill: currentcolor;
+}
+
+.guard-btn[aria-pressed='false'] {
+  border-color: color-mix(in srgb, var(--warn) 55%, transparent);
+  color: color-mix(in srgb, var(--warn) 80%, var(--ink));
+}
+
+.guard-btn:active {
+  scale: 0.98;
+}
+
+/* The shield over its word, like a tab: "Guard" in ink when on, "Off" in umber when off. */
+.icon-btn.guard-btn {
+  grid-template-rows: auto auto;
+  place-content: center;
+  gap: 1px;
+}
+
+.guard-word {
+  font: 650 var(--t-xs) / 1 var(--font);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- T5.1: the lift column (▲, the rail, ▼) and the claw, right of the stick ---------- */
+.lift-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: 112px;
+  min-height: 0;
+  padding: var(--s3) var(--s4) calc(var(--s4) + 1lh - var(--s2) + var(--s3)) 0;
+  font-size: var(--t-xs);
+}
+
+.lift {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s1);
+  min-height: 0;
+}
+
+.lift.is-off {
+  opacity: 0.45;
+}
+
+/* The live lift % beside ▲, in the marks' column (so the rail keeps its height), and "→ N %"
+   under it while the lift travels to a sent value. */
+.lift {
+  position: relative;
+}
+
+.lift-read {
+  position: absolute;
+  top: 0;
+  right: calc(var(--touch) + var(--s1));
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  height: var(--touch);
+  margin: 0;
+  pointer-events: none;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 1.2;
+}
+
+.lift-none {
+  white-space: nowrap;
+}
+
+.lift-read .v {
+  font-size: var(--t-sm);
+}
+
+.lift-to small,
+.lift-read small {
+  margin-left: 2px;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+.lift-to {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lift-say {
+  flex: 1;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+/* Jog: 48 px stepper buttons above and below the rail, centred on it. */
+.jog {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-end;
+  width: var(--touch);
+  height: var(--touch);
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: background var(--fast) var(--ease-out);
+}
+
+.jog.held {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ground);
+}
+
+.jog:disabled,
+.mark:disabled,
+.claw-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* The scale: preset graduations (left) at their true heights, the rail (right). The marks' box
+   matches the rail's track so a mark's bottom offset is the same px as the rail's. */
+.lift-scale {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--touch);
+  /* Shrinks on short screens rather than run over the claw; Carry drops out first. */
+  min-height: var(--touch);
+}
+
+.lift-marks {
+  position: relative;
+  /* Reaches the rail's centre, so each tick ends there inside its own box; the rail, painted
+     after it, keeps the pointer over its own column. */
+  grid-area: 1 / 1 / 2 / -1;
+  margin: 12px calc(var(--touch) / 2) 12px 0;
+}
+
+/* A graduation: the word, then an ink tick that runs to the rail's centre. The 48 px target is
+   centred on the mark's height. */
+.mark {
+  position: absolute;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  height: var(--touch);
+  margin-bottom: calc(var(--touch) / -2);
+  padding-right: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: 600 var(--t-xs) / 1 var(--font);
+  touch-action: manipulation;
+}
+
+.mark::after {
+  content: '';
+  flex: none;
+  width: calc(12px + var(--touch) / 2);
+  height: 1px;
+  background: currentcolor;
+}
+
+.mark.is-at {
+  color: var(--ink);
+}
+
+/* A word pushed off its true height (short scales): its tick stops short, a diagonal leader runs
+   on to the preset's real height, and a 12 px notch crosses the rail there (like a callout). */
+.mark.is-moved::after {
+  width: 12px;
+  margin-right: calc(var(--touch) / 2); /* the word keeps its column; the leader takes the rest */
+}
+
+.mark-lead {
+  --lead: color-mix(in srgb, var(--muted) 85%, transparent);
+  position: absolute;
+  right: -4px;
+  width: calc(var(--touch) / 2 + 4px);
+  pointer-events: none;
+}
+
+.mark-lead.from-above {
+  background:
+    linear-gradient(
+        to top right,
+        transparent calc(50% - 0.6px),
+        var(--lead) calc(50% - 0.6px) calc(50% + 0.6px),
+        transparent calc(50% + 0.6px)
+      )
+      left / calc(100% - 12px) 100% no-repeat,
+    linear-gradient(var(--muted), var(--muted)) right bottom / 12px 1px no-repeat;
+}
+
+.mark-lead.from-below {
+  background:
+    linear-gradient(
+        to bottom right,
+        transparent calc(50% - 0.6px),
+        var(--lead) calc(50% - 0.6px) calc(50% + 0.6px),
+        transparent calc(50% + 0.6px)
+      )
+      left / calc(100% - 12px) 100% no-repeat,
+    linear-gradient(var(--muted), var(--muted)) right top / 12px 1px no-repeat;
+}
+
+@media (hover: hover) {
+  .jog:not(:disabled):hover,
+  .mark:not(:disabled):hover {
+    color: var(--ink);
+  }
+
+  .jog:not(:disabled, .held):hover {
+    background: var(--panel-2);
+  }
+}
+
+.jog:active,
+.mark:active {
+  scale: 0.98;
+}
+
+/* The rail: a 2 px track in faint ink, graduated every 10 % and capped at 0 and 100, with the
+   lift's actual height inked in from the floor, a short ghost tick at that height, and the round
+   ink thumb at the sent target. */
+.rail {
+  position: relative;
+  grid-area: 1 / 2;
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  border-radius: var(--radius-sm);
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.rail[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.rail-track {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  background: color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+/* Minor graduations, every 10 %: a measuring scale, so the stripes have a ruler under them. */
+.rail-track::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4px;
+  background: repeating-linear-gradient(
+    to top,
+    color-mix(in srgb, var(--ink) 55%, transparent) 0 0.6px,
+    transparent 0.6px 10%
+  );
+}
+
+/* End caps at 0 and 100. */
+.rail-track::after {
+  content: '';
+  position: absolute;
+  inset: -0.5px -7px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) top / 100% 1px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) bottom / 100% 1px no-repeat;
+}
+
+.rail-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--ink);
+  transition: height 100ms linear;
+}
+
+.rail-ghost {
+  position: absolute;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  background: var(--ink);
+  translate: -50% 50%;
+  transition: bottom 100ms linear;
+}
+
+.rail-thumb {
+  position: absolute;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 3px #2c3448;
+  translate: -50% 50%;
+  transition: scale var(--fast) var(--ease-out);
+}
+
+.rail-thumb.held {
+  scale: 1.12;
+}
+
+.rail:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* The claw: one big quiet button, its action over the claw's state in a status ink. */
+.claw-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--estop);
+  padding: var(--s1) var(--s2);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: background var(--fast) var(--ease-out);
+}
+
+.claw-btn:disabled {
+  border-color: var(--line);
+  opacity: 0.45;
+}
+
+@media (hover: hover) {
+  .claw-btn:not(:disabled):hover {
+    background: var(--panel-2);
+  }
+}
+
+.claw-btn:active {
+  scale: 0.98;
+}
+
+.claw-act {
+  font: 650 var(--t-md) / 1.1 var(--font);
+}
+
+.claw-word {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 1lh;
+  color: var(--muted);
+  font: 500 var(--t-xs) / 1.2 var(--font);
+}
+
+/* Status words on a button that can wash to Paper Tint: the inks deepened 20 % toward ink so
+   they keep 5:1 on the tint (the plain inks fall to ~4.0–4.3:1 there). */
+.claw-btn.is-ok .claw-word {
+  color: color-mix(in srgb, var(--ok) 80%, var(--ink));
+  font-weight: 700;
+}
+
+.claw-btn.is-warn .claw-word {
+  color: color-mix(in srgb, var(--warn) 80%, var(--ink));
+  font-weight: 700;
+}
+
+.spin {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.icon-btn.guard-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+
+  .rail-fill,
+  .rail-ghost,
+  .rail-thumb {
+    transition: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Under the lanes, on their spine, ruled off from the stick. */
+  .thumbs {
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  /* The lift column runs down the right edge, under the right thumb, ruled off from the lanes. */
+  .drive .lift-col {
+    width: 128px;
+    padding: var(--s2) var(--s4) var(--s3) var(--s3);
+    border-left: 1px solid var(--line);
+  }
+
+  /* A banner (stopped, link lost) takes the strip's spare height; the speed lane, flat at zero
+     then, gives way so the distance trace and the readout line still fit without scrolling. */
+  .app:has(.banner) .drive .lane-drive-speed {
+    display: none;
+  }
+
+  .drive .readline {
+    padding-block: var(--s2);
+  }
+
+  /* The lift column already shows where the lift is and what the claw holds. */
+  .readline .rl-lift,
+  .readline .rl-claw {
+    display: none;
+  }
+
+  /* Gamepad has nothing to do once sideways; Exit stays, and so does Demo's 3D | Lanes. */
+  .foot-end:not(.is-pad):not(:has(.view-switch)) {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    transition: none;
+  }
+}
+
+/* ---- auto (04-APP §5.4): ruled launch rows on the red spine.
+   gutter mark | margin rule | name beside Start under the right thumb; below, across both columns:
+   what it does, its folded settings, its last result. */
+.auto {
+  grid-area: main;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 /
+    1px 100%;
+}
+
+.auto > .status-line {
+  /* Busy / Idle stays in view while the rows scroll, and under the run banner. */
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background:
+    linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 / 1px 100%,
+    var(--ground);
+}
+
+.auto-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.auto-row {
+  position: relative;
+  display: grid;
+  grid-template:
+    'mark name start' auto
+    '. body body' auto / calc(var(--gutter) + 12px) minmax(0, 1fr) auto;
+  align-items: center;
+  padding: var(--s3) var(--s4) var(--s3) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.auto-mark {
+  grid-area: mark;
+  justify-self: center;
+  color: var(--ink);
+  line-height: 0;
+}
+
+.auto-body {
+  grid-area: body;
+  min-width: 0;
+  padding-left: var(--s3);
+}
+
+.auto-name {
+  grid-area: name;
+  min-width: 0;
+  margin: 0;
+  padding-left: var(--s3);
+  font-size: var(--t-md);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.auto-explain {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-sm);
+  line-height: 1.3;
+}
+
+.auto-chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.auto-chain span:nth-child(odd) {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The folded settings line: labels in pencil, values in ink; one tap anywhere on it opens the steppers. */
+.auto-fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: calc(100% + 12px);
+  min-height: var(--touch);
+  margin: -12px -6px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--t-sm);
+  line-height: 1.3;
+  text-align: left;
+}
+
+.auto-fold-v {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.auto-fold-v small {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+.auto-fold-part {
+  white-space: nowrap;
+}
+
+.auto-chev {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform var(--fast) var(--ease-out);
+}
+
+.auto-fold .auto-chev {
+  width: 16px;
+  height: 16px;
+  color: var(--ink);
+}
+
+.auto-fold[aria-expanded='true'] .auto-chev {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .auto-fold:hover {
+    background: var(--panel-2);
+  }
+}
+
+.auto-last {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.auto-res.is-ok {
+  color: color-mix(in srgb, var(--ok) 80%, var(--ink));
+  font-weight: 700;
+}
+
+.auto-res.is-warn {
+  color: color-mix(in srgb, var(--warn) 80%, var(--ink));
+  font-weight: 700;
+}
+
+.auto-res.is-run {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.auto-at {
+  margin-left: var(--s2);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.auto-start {
+  grid-area: start;
+  align-self: start;
+  min-width: 88px;
+  min-height: var(--touch);
+  margin-left: var(--s3);
+  padding: 0 var(--s4);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  transition:
+    background var(--fast) var(--ease-out),
+    transform 80ms var(--ease-out);
+}
+
+.auto-start.is-primary {
+  min-width: 96px;
+  min-height: 56px;
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+@media (hover: hover) {
+  .auto-start:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+
+  .auto-start.is-primary:hover:not(:disabled) {
+    background: #2c3448;
+  }
+}
+
+.auto-start:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.auto-start:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Fetch, the headline: on the tint, a size up. */
+.auto-hero {
+  padding-top: var(--s4);
+  padding-bottom: var(--s4);
+  /* The tint keeps the spine. */
+  background:
+    linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 / 1px 100%,
+    var(--panel-2);
+}
+
+/* The running row's Start says so in ink, not as a greyed-out button. */
+.auto-row.is-running .auto-start:disabled {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+  opacity: 1;
+  cursor: default;
+}
+
+.auto-set .stepper .v {
+  min-width: 7.5rem;
+  text-align: center;
+}
+
+.auto-hero .auto-name {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* The running row: an ink bead on the spine. */
+.auto-row.is-running::before {
+  content: '';
+  /* Level with the name line, on the spine. */
+  position: absolute;
+  top: calc(var(--s3) + 24px);
+  left: calc(var(--gutter) + 11px - 4px);
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--ink);
+  animation: auto-bead 1.2s var(--ease-out) infinite alternate;
+}
+
+.auto-hero.is-running::before {
+  top: calc(var(--s4) + 28px);
+}
+
+@keyframes auto-bead {
+  to {
+    transform: scale(0.6);
+  }
+}
+
+.auto-more {
+  display: grid;
+  gap: var(--s4);
+  margin: var(--s3) 0;
+  padding: var(--s3) 0 var(--s1) var(--s3);
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.auto-set {
+  display: grid;
+  gap: var(--s2);
+}
+
+.auto-set-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.auto-set-label {
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.auto-clamped {
+  color: var(--margin);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+
+.auto-seg {
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  max-width: 360px;
+}
+
+.auto-cal {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.auto-cal-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-size: var(--t-sm);
+  font-weight: 650;
+}
+
+.auto-cal-now {
+  font-weight: 650;
+}
+
+.auto-cal-now small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.auto-cal-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+  max-width: 360px;
+}
+
+.auto-cal-btn {
+  display: grid;
+  place-content: center;
+  min-height: 56px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.auto-cal-btn small {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+.auto-cal-btn:disabled {
+  border-color: var(--line);
+  opacity: 0.45;
+}
+
+@media (hover: hover) {
+  .auto-cal-btn:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+}
+
+.auto-cal-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+/* The run banner: on every screen while a behaviour runs. Ink, not red: red is the E-STOP's. */
+/* ---------- Macros (04-APP §5.4, T8.2): a second ruled section on the Auto spine ---------- */
+.macros {
+  margin-top: var(--s5);
+  border-top: 1px solid var(--ink);
+}
+
+.macros-head {
+  display: grid;
+  grid-template:
+    'mark name start' auto
+    '. body body' auto / calc(var(--gutter) + 12px) minmax(0, 1fr) auto;
+  align-items: center;
+  padding: var(--s4) var(--s4) var(--s3) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+
+.macro-record {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+}
+
+.macros-empty {
+  margin: 0;
+  padding: var(--s4) var(--s4) var(--s5) calc(var(--gutter) + 24px);
+  color: var(--muted);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+}
+
+/* A macro row's gutter holds a short ink tick on the spine, like a dated log entry. */
+.macro-tick {
+  justify-self: end;
+  align-self: center;
+  width: 14px;
+  height: 1px;
+  background: var(--ink);
+}
+
+.macro-name {
+  overflow-wrap: anywhere;
+}
+
+.macro-meta {
+  color: var(--muted);
+}
+
+.macro-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s1);
+  margin: 2px 0 -8px -8px;
+}
+
+.macro-link {
+  min-height: var(--touch);
+  padding: 0 var(--s2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.macro-link.is-ink {
+  text-decoration-color: var(--ink);
+}
+
+.macro-link:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0.6;
+}
+
+@media (hover: hover) {
+  .macro-link:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+}
+
+.macros-head .macro-link {
+  margin: 0 0 0 -8px;
+}
+
+.macro-rename {
+  grid-area: name;
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-width: 0;
+  margin: 0;
+  padding-left: var(--s3);
+}
+
+.macro-input {
+  min-width: 0;
+  min-height: var(--touch);
+  padding: 0 var(--s3);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--ground);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--t-md);
+}
+
+.macro-rename .macro-input {
+  flex: 1;
+}
+
+.macro-input[aria-invalid='true'] {
+  border-color: var(--warn);
+}
+
+.macro-import {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s2) 0 0;
+}
+
+.macro-import > .macro-link {
+  justify-self: start;
+  margin-left: -8px;
+}
+
+.macro-paste-label {
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+/* Pasted JSON is protocol text: the Mono-for-SP1 rule. */
+.macro-paste {
+  min-height: 72px;
+  padding: var(--s2) var(--s3);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  resize: vertical;
+}
+
+.macro-import-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.macro-import-foot .auto-last {
+  flex: 1;
+}
+
+.macro-import-foot .auto-start {
+  margin-left: 0;
+}
+
+/* ---- Sensors: the telemetry log row (04-APP §5.2 Log, T8.3). Meta on the left, the action
+   under the right thumb; the row stays on the spine like every other sheet row. */
+.sensors .row-body:has(.log-meta) {
+  align-items: center;
+}
+
+.log-meta {
+  flex: 1 1 8rem;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.log-meta.is-idle {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.log-btn {
+  margin-left: auto;
+}
+
+.log-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s2);
+}
+
+.log-foot .macro-link {
+  margin-right: calc(-1 * var(--s2));
+}
+
+.status-log {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.status-log .rec-dot {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+}
+
+/* Recording: an ink dot that breathes (never red: nothing is stopped or wrong). */
+.rec-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--s2);
+  border-radius: 50%;
+  background: var(--ink);
+  vertical-align: 1px;
+  animation: rec-breathe 1.6s var(--ease-out) infinite alternate;
+}
+
+@keyframes rec-breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot {
+    animation: none;
+  }
+}
+
+.banner-run {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) var(--s2) var(--s2) var(--s4);
+  background: color-mix(in srgb, var(--ink) 6%, var(--ground));
+  border: 1px solid var(--ink);
+}
+
+.run-text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s2);
+  min-width: 0;
+  margin: 0;
+}
+
+.run-text {
+  color: var(--muted);
+}
+
+.run-text strong {
+  color: var(--ink);
+  font-size: var(--t-md);
+}
+
+.run-hint {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.run-abort {
+  flex: none;
+  margin-left: auto;
+  min-width: 112px;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--accent-ink);
+  font-size: var(--t-md);
+  font-weight: 700;
+  transition: transform 80ms var(--ease-out);
+}
+
+.run-abort:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.run-abort:disabled {
+  opacity: 0.45;
+}
+
+/* Toasts: over the bottom nav, newest last; tap to dismiss. A wash with ink words, like the banners;
+   the state is a dot in its status ink. */
+.toasts {
+  position: fixed;
+  right: calc(var(--s3) + env(safe-area-inset-right));
+  bottom: calc(56px + var(--s2) + env(safe-area-inset-bottom));
+  left: calc(var(--s3) + env(safe-area-inset-left));
+  z-index: 20;
+  display: grid;
+  gap: var(--s2);
+  justify-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  width: min(100%, 420px);
+  min-height: var(--touch);
+  padding: var(--s3) var(--s4);
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--info) 12%, var(--ground));
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: 0 3px 10px rgb(29 35 51 / 0.25);
+  pointer-events: auto;
+  animation: toast-in 200ms var(--ease-out);
+}
+
+.toast-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--info);
+}
+
+.toast-ok {
+  background: color-mix(in srgb, var(--ok) 14%, var(--ground));
+}
+
+.toast-ok .toast-dot {
+  background: var(--ok);
+}
+
+.toast-warn {
+  background: color-mix(in srgb, var(--warn) 14%, var(--ground));
+}
+
+.toast-warn .toast-dot {
+  background: var(--warn);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-row.is-running::before,
+  .toast {
+    animation: none;
+  }
+
+  .auto-chev {
+    transition: none;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  /* Two columns of rows; the spine runs down the left one, Fetch spans both. */
+  .auto-rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Paired rows share one height, so their rules meet across the columns. */
+    align-items: stretch;
+  }
+
+  .auto-row {
+    align-content: start;
+  }
+
+  .auto-hero {
+    grid-column: 1 / -1;
+  }
+
+  .auto-row:not(.auto-hero):nth-child(odd) {
+    border-left: 1px solid var(--line);
+    background: var(--ground);
+  }
+
+  /* The right column has no spine to ride; its Running button and step say it. */
+  .auto-row:not(.auto-hero):nth-child(odd)::before {
+    display: none;
+  }
+
+  /* Macros keep one column on the spine: a macro row is read with its tools under it. */
+  .macros .auto-rows {
+    display: block;
+  }
+
+  .macros .auto-row:not(.auto-hero):nth-child(odd) {
+    border-left: 0;
+    background: transparent;
+  }
+
+  .macros .auto-row:not(.auto-hero):nth-child(odd)::before {
+    display: block;
+  }
+
+  .toasts {
+    bottom: calc(var(--s2) + env(safe-area-inset-bottom));
+    left: calc(72px + var(--s3) + env(safe-area-inset-left));
+  }
+
+  .banner-run {
+    padding-block: 4px;
+  }
+
+  .run-hint {
+    display: none;
+  }
+
+  .run-abort {
+    min-height: var(--touch);
+  }
+}
+
+/* ---------- Map (04-APP §5.3, T6.3): the sheet with the tools beside it ---------- */
+.map {
+  grid-area: main;
+  position: relative;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.map-canvas:active {
+  cursor: grabbing;
+}
+
+.map-canvas:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Pose on the red spine, over the top edge of the sheet. */
+.map-pose {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  flex-wrap: nowrap;
+  background:
+    linear-gradient(var(--margin), var(--margin)) no-repeat calc(var(--gutter) + 11px) 0 / 1px 100%,
+    color-mix(in srgb, var(--ground) 92%, transparent);
+  pointer-events: none;
+}
+
+.map-pose .status-mode {
+  position: absolute;
+  left: var(--s3);
+}
+
+.map-pose-v {
+  color: var(--ink);
+  font-size: var(--t-md);
+  white-space: nowrap;
+}
+
+.map-pose-v small {
+  margin: 0 var(--s4) 0 2px;
+  color: var(--muted);
+  font-size: var(--t-xs);
+}
+
+.map-pose-v small.deg {
+  margin-left: 0;
+}
+
+/* After link loss the pose is where MULE was, not where it is: pencil, led by "last". */
+.map-pose.is-stale .map-pose-v {
+  color: var(--muted);
+}
+
+.map-pose-v em {
+  margin-right: var(--s3);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.map-pose-v i {
+  margin-right: var(--s1);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* The tools stand in one column under the right thumb. */
+.map-tools {
+  position: absolute;
+  top: calc(44px + var(--s3));
+  right: var(--s3);
+  bottom: calc(var(--s3) + min(var(--toast-lift, 0px), 30dvh));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: 72px;
+  pointer-events: none;
+  transition: bottom 200ms var(--ease-out);
+}
+
+.map-tools-gap {
+  flex: 1;
+  min-height: 0;
+}
+
+.map-tool {
+  flex: none;
+  min-height: var(--touch);
+  padding: 0 var(--s2);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  pointer-events: auto;
+  transition:
+    background var(--fast) var(--ease-out),
+    color var(--fast) var(--ease-out),
+    transform 80ms var(--ease-out);
+}
+
+.map-tool[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.map-tool.is-quiet {
+  border-color: var(--line);
+}
+
+.map-tool.is-armed {
+  border-color: var(--ink);
+  background: var(--panel-2);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .map-tool:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+
+  .map-tool[aria-pressed='true']:hover {
+    background: #2c3448;
+  }
+}
+
+.map-tool:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.map-tool:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Scale, counts and the truth switch: bottom-left, clear of the tool column, on one paper wash.
+   A toast lifts it (and the column) clear by the toast stack's height, capped at 30dvh so a
+   tall stack in short landscape never pushes it under the pose strip. */
+.map-foot {
+  position: absolute;
+  left: var(--s2);
+  bottom: calc(var(--s2) + min(var(--toast-lift, 0px), 30dvh));
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  max-width: calc(100% - 72px - 2 * var(--s3) - var(--s2));
+  padding: var(--s1) var(--s2);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  color: var(--muted);
+  font-size: var(--t-xs);
+  pointer-events: none;
+  transition: bottom 200ms var(--ease-out);
+}
+
+.map-foot p {
+  margin: 0;
+}
+
+.map-foot b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.map-why.is-armed {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.map-scale {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+
+.map-scale i {
+  display: block;
+  height: 6px;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+}
+
+.map-truth {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: var(--touch);
+  margin-left: calc(-1 * var(--s1));
+  padding: 0 var(--s1);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  pointer-events: auto;
+}
+
+.map-truth small {
+  color: var(--muted);
+  font-size: var(--t-xs);
+  font-weight: 500;
+}
+
+.map-truth .switch {
+  width: 40px;
+  height: 24px;
+}
+
+.map-truth .switch span {
+  width: 16px;
+  height: 16px;
+}
+
+.map-truth[aria-checked='true'] .switch {
+  background: var(--ink);
+}
+
+.map-truth[aria-checked='true'] .switch span {
+  background: var(--accent-ink);
+  transform: translateX(16px);
+}
+
+/* The key: a sample of the truth layer's dashed Info Blue line. */
+.map-truth-key {
+  flex: none;
+  width: 16px;
+  border-top: 1.5px dashed var(--info);
+}
+
+/* The surveyor's note: the last scan written at its nearest hit, on a ruled leader. */
+.map-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  margin: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.map-note::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 1px;
+  height: 22px;
+  background: var(--ink);
+}
+
+.map-note span {
+  position: absolute;
+  left: 0;
+  bottom: 27px;
+  padding: 0 var(--s2) 2px;
+  border-bottom: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  color: var(--ink);
+  font-size: var(--t-xs);
+  white-space: nowrap;
+}
+
+.map-note.is-left span {
+  left: auto;
+  right: 0;
+}
+
+.map-note b {
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.map-empty {
+  position: absolute;
+  top: 50%;
+  left: var(--s4);
+  right: calc(72px + 2 * var(--s3));
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t-sm);
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+/* Scan's result on Auto: a way to see it. */
+.auto-open-map {
+  min-height: 32px;
+  margin-left: var(--s2);
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  color: var(--info);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Toasts with one action (Undo). */
+.toast.has-action {
+  padding-right: var(--s2);
+}
+
+.toast-text {
+  flex: 1;
+}
+
+.toast-action {
+  position: relative;
+  flex: none;
+  min-height: 40px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toast-action::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+/* Short landscape: the column starts at the top, beside the pose, so all five fit. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .map-pose {
+    right: calc(72px + 2 * var(--s3));
+  }
+
+  /* Landscape toasts stop short of the column (centred, 420 px), so only the foot lifts. */
+  .map-tools {
+    top: var(--s2);
+    bottom: var(--s2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-tools,
+  .map-foot {
+    transition: none;
+  }
+}
+
+/* ---------- Drive's 3D view (Demo): a camera monitor ----------
+   One ruled readline, the stand-in MULE on its paper floor, then the stick beside the lift
+   column. The scene gives up height first on a short screen; the stick keeps its thumb zone. */
+.drive.is-3d {
+  grid-template:
+    'strip strip' auto
+    'scene scene' minmax(0, 1fr)
+    'stick lift' clamp(240px, 44%, 316px) / minmax(0, 1fr) auto;
+}
+
+.scene {
+  grid-area: scene;
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.scene-gl {
+  position: absolute;
+  inset: 0;
+}
+
+.scene-gl canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.scene-chase {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  min-width: 80px;
+  min-height: var(--touch);
+  padding: 0 var(--s4);
+  background: var(--ground);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font: 600 var(--t-sm) / 1 var(--font);
+  transition:
+    background var(--fast) var(--ease-out),
+    color var(--fast) var(--ease-out);
+}
+
+/* Orbiting: Chase is the way back, so it inks in. */
+.scene-chase[aria-pressed='false'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.scene-chase:active {
+  scale: 0.98;
+}
+
+.scene-chase:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.scene-note {
+  position: absolute;
+  left: var(--s3);
+  bottom: var(--s2);
+  margin: 0;
+  padding: 2px 6px;
+  /* a solid plate, so floor marks never strike through the words */
+  background: var(--ground);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  pointer-events: none;
+}
+
+.scene-note.is-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* The monitor's readline runs edge to edge on one line (the scene below is not a ruled page). */
+.drive .strip-3d {
+  background: none;
+  container-type: inline-size;
+}
+
+/* A narrow readline: while a guard word shows, Heading steps aside (it matters least at a stop). */
+@container (max-width: 440px) {
+  .readline-3d:has(.rl-word) .rl-head {
+    display: none;
+  }
+}
+
+.readline-3d {
+  flex-wrap: nowrap;
+  gap: var(--s4);
+  padding: var(--s3) var(--s3) var(--s2);
+  overflow: hidden;
+}
+
+.readline-3d div {
+  flex: none;
+}
+
+.readline-3d .rl-dist .v {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.readline-3d .rl-word {
+  margin-left: var(--s2);
+  color: var(--margin);
+  font-size: var(--t-xs);
+  font-weight: 700;
+}
+
+/* Guard off is a state to notice, not a stop: umber, as the Guard toggle's off state. */
+.readline-3d .rl-word.is-off {
+  color: color-mix(in srgb, var(--warn) 80%, var(--ink));
+}
+
+/* 3D | Lanes in the stick's foot (where Pad sits when the view cannot switch). */
+.view-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.view-switch button {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 var(--s3);
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: 600 var(--t-sm) / 1 var(--font);
+}
+
+.view-switch button + button {
+  border-left: 1px solid var(--line);
+}
+
+.view-switch button[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline 2px;
+  text-underline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .view-switch button:hover {
+    background: var(--panel-2);
+  }
+}
+
+/* Lanes: 3D | Pad joined; Pad keeps its icon and words, the group draws the border. */
+.foot-pair .foot-btn {
+  border: 0;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+}
+
+/* In Lanes both are actions (back to 3D, open the gamepad), not a toggle: both in ink. */
+.foot-pair button {
+  color: var(--ink);
+}
+
+/* words only, so the pair fits the switch's footprint beside S T at 390 px */
+.foot-pair .foot-btn svg {
+  display: none;
+}
+
+.view-switch button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+
+/* Short landscape: stick | readline over the scene | lift column. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .drive.is-3d {
+    grid-template:
+      'stick strip lift' auto
+      'stick scene lift' minmax(0, 1fr) / minmax(0, 0.8fr) minmax(0, 1.25fr) auto;
+  }
+
+  .drive.is-3d .strip {
+    overflow: visible;
+  }
+
+  .drive.is-3d .scene {
+    border-left: 1px solid var(--line);
+    border-bottom: 0;
+  }
+}
+
+/* Sideways the gamepad layout is already showing: Lanes keeps only its way back to 3D. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .foot-pair .foot-btn {
+    display: none;
+  }
+}
+
+/* ---------- Generic profile: Control (04-APP §12) ----------
+   A ruled command sheet that scrolls, the stick pinned to the thumb zone under it (beside it in
+   landscape). Each command is an ink-ruled segment: its word over the SP1 line it sends. */
+.generic {
+  grid-area: main;
+  display: grid;
+  grid-template: 'sheet' minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+
+.generic.has-stick {
+  grid-template:
+    'sheet' minmax(0, 1fr)
+    'stick' minmax(240px, 40%) / minmax(0, 1fr);
+}
+
+.generic-sheet {
+  grid-area: sheet;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.generic-sheet:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.generic.has-stick .generic-sheet {
+  border-bottom: 1px solid var(--line);
+}
+
+.generic-stick {
+  grid-area: stick;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* The raw T line, two lines at most, on the spine's x like the readline on Drive. */
+.generic-live {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin: 0;
+  max-width: none;
+  padding: var(--s2) var(--s4) 0 calc(var(--gutter) + 12px + var(--s3));
+  color: var(--ink);
+  font: 400 var(--t-xs) / 1.5 var(--mono);
+  word-break: break-word;
+}
+
+.generic-live .absent {
+  padding: 0;
+  font-family: inherit;
+}
+
+.cmd-seg {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  flex-basis: 100%;
+  max-width: 22rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.cmd-seg button {
+  display: grid;
+  place-content: center;
+  gap: 1px;
+  min-height: var(--touch);
+  padding: 4px var(--s2);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.15;
+  transition:
+    background var(--fast) var(--ease-out),
+    color var(--fast) var(--ease-out),
+    transform 80ms var(--ease-out);
+}
+
+.cmd-seg button + button {
+  border-left: 1px solid var(--ink);
+}
+
+.cmd-seg small {
+  color: var(--muted);
+  font: 400 var(--t-xs) / 1.2 var(--mono);
+}
+
+@media (hover: hover) {
+  .cmd-seg button:hover:not(:disabled) {
+    background: var(--panel-2);
+  }
+}
+
+/* A press inks the segment for as long as the finger is down: the line went. */
+.cmd-seg button:active:not(:disabled) {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.cmd-seg button:active:not(:disabled) small {
+  color: color-mix(in srgb, var(--accent-ink) 75%, transparent);
+}
+
+.cmd-seg button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.cmd-seg button:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--ink);
+}
+
+.cap-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
+}
+
+.cap-list small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (orientation: landscape) {
+  .generic.has-stick {
+    grid-template: 'stick sheet' minmax(0, 1fr) / minmax(0, 0.8fr) minmax(0, 1fr);
+  }
+
+  .generic.has-stick .generic-sheet {
+    border-bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cmd-seg button {
+    transition: none;
+  }
+}

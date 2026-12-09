@@ -1,0 +1,11 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 100, "send": "A MOVE 600"}
+{"expect": "^E AUTO_DONE name=MOVE ", "within": 6000}
+{"at": 5000, "send": "A TURN 90"}
+{"expect": "^E AUTO_DONE name=TURN ", "within": 4000}
+{"at": 8000, "send": "A MOVE 400"}
+{"expect": "^E AUTO_DONE name=MOVE ", "within": 5000}
+{"at": 12000, "send": "A HOME"}
+{"expect": "^E AUTO_START name=HOME$", "within": 50}
+{"expect": "^E AUTO_DONE name=HOME err=[1-4]?\\d$", "within": 30000}

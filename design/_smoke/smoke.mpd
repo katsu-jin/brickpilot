@@ -1,0 +1,14 @@
+0 FILE smoke.ldr
+0 smoke
+0 Name: smoke.ldr
+0 Author: Brickpilot
+0 // beam 7 lies flat along z; its holes run vertically (y)
+1 322 0 0 0 1 0 0 0 1 0 0 0 1 32524.dat
+0 STEP
+1 0 0 -20 -20 0 -1 0 1 0 0 0 0 1 3705.dat
+1 0 0 -20 20 0 -1 0 1 0 0 0 0 1 3705.dat
+0 STEP
+1 0 0 -20 -20 1 0 0 0 0 -1 0 1 0 32270.dat
+1 19 0 -20 20 1 0 0 0 0 -1 0 1 0 18575.dat
+0 STEP
+0 NOFILE

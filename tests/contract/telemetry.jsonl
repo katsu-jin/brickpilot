@@ -1,0 +1,10 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"absent": "^T ", "within": 450}
+{"at": 500, "send": "C hz 10"}
+{"expect": "^K hz=10$", "within": 100}
+{"expect": "^T t=\\d+ m=MAN a=- v=-?\\d+ w=-?\\d+ x=-?\\d+ y=-?\\d+ h=-?\\d+ d=-?\\d+ c=[A-Z-]+ r=\\d+ p=-?\\d+ q=-?\\d+ lp=-?\\d+ la=-?\\d+ g=[A-Z]+ bat=\\d+ f=[A-Z-]+$", "within": 200}
+{"expect": "^T ", "within": 150}
+{"at": 1000, "send": "C hz 0"}
+{"expect": "^K hz=0$", "within": 100}
+{"absent": "^T ", "within": 500}

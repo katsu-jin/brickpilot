@@ -1,0 +1,10 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"expect": "^K hz=10$", "within": 100}
+{"expect": "^T t=\\d+ m=MAN .*\\bf=\\S+", "within": 200}
+{"expect": "^T t=\\d+ m=MAN ", "within": 150}
+{"expect": "^T t=\\d+ m=MAN ", "within": 150}
+{"at": 700, "send": "C hz 0"}
+{"expect": "^K hz=0$", "within": 100}
+{"absent": "^T ", "within": 400}

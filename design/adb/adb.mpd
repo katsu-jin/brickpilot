@@ -1,0 +1,554 @@
+0 FILE adb.ldr
+0 adb
+0 Name: adb.ldr
+0 Author: Brickpilot
+0 // LEGO Education SPIKE Prime Advanced Driving Base (books 1-5), APP frame
+0 // book 5 steps 1-5: hub and the cables (not modelled); book 1, the front part
+1 16 0 60 -80 0 0 1 0 1 0 -1 0 0 adb-front.ldr
+0 STEP
+0 // book 5 step 6: left side (book 2) onto the front part
+1 16 120 0 0 0 -1 0 -1 0 0 0 0 -1 adb-side-l.ldr
+1 16 180 0 0 1 0 0 0 1 0 0 0 1 wheel-l.ldr
+0 STEP
+0 // book 5 step 7: hub on the left motor's pins
+1 14 0 -50 -40 0 0 1 0 1 0 -1 0 0 45601.dat
+0 STEP
+0 // book 5 step 8: right side (book 3) onto the front part
+1 16 -120 0 0 0 1 0 1 0 0 0 0 -1 adb-side-r.ldr
+1 16 -180 0 0 1 0 0 0 1 0 0 0 1 wheel-r.ldr
+0 STEP
+0 // book 5 steps 9-10: book 4, the rear part, onto the sides' pins and the hub
+1 16 -60 20 120 0 0 1 0 1 0 -1 0 0 adb-rear.ldr
+0 STEP
+0 // book 5 steps 11-12: magenta 11x7 frame on the front uprights' pins, 2 red pins
+1 26 0 -60 -200 0 0 1 0 1 0 -1 0 0 39794.dat
+1 4 -40 -60 -280 0 0 -1 0 1 0 1 0 0 32054.dat
+1 4 40 -60 -280 0 0 -1 0 1 0 1 0 0 32054.dat
+0 STEP
+0 // book 5 step 13: 2 brown 5L axles with stop, down through each side's arch-2 stack (63869/32009/63869, side local y -20, z 180) into the frame's front corner hole
+1 70 140 20 -180 0 0 1 -1 0 0 0 -1 0 15462.dat
+1 70 -140 20 -180 0 0 1 -1 0 0 0 -1 0 15462.dat
+0 STEP
+0 // book 5 step 14 (turned over): 2 bushes on the rear's lower axle pins, whose axle ends come through the frame's rear rail (W x -100) into its opening
+1 71 80 60 0 -1 0 0 0 1 0 0 0 -1 3713.dat
+1 71 -80 60 0 -1 0 0 0 1 0 0 0 -1 3713.dat
+0 STEP
+0 // book 5 step 15: 7x5 frame (7 along z), cross block with 4 pins in its long edge
+1 0 0 80 -20 0 0 1 0 1 0 -1 0 0 64179.dat
+1 71 0 80 -80 0 1 0 1 0 0 0 0 -1 48989.dat
+0 STEP
+0 // book 5 step 16: second 7x5 frame on the cross block's other two pins
+1 0 0 80 -140 0 0 1 0 1 0 -1 0 0 64179.dat
+0 STEP
+0 // book 5 step 17: 4 friction pins up in the skid's outer corner holes
+1 0 -60 70 20 0 0 1 1 0 0 0 1 0 61332.dat
+1 0 60 70 20 0 0 1 1 0 0 0 1 0 61332.dat
+1 0 -60 70 -180 0 0 1 1 0 0 0 1 0 61332.dat
+1 0 60 70 -180 0 0 1 1 0 0 0 1 0 61332.dat
+0 STEP
+0 // book 5 step 18 (turned over): skid onto the frame's underside; no new parts
+0 STEP
+0 NOFILE
+0 FILE adb-front.ldr
+0 adb-front
+0 Name: adb-front.ldr
+0 Author: Brickpilot
+0 // step 1: black 9L beam (holes along x) + 2 friction pins in holes 4, 6, out to +x
+1 0 140 0 0 0 -1 0 1 0 0 0 0 1 40490.dat
+1 0 150 0 20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 150 0 -20 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 2: 2 grey cross blocks 1x3 with 4 pins on the beam (beam holes 1+3 and 7+9)
+1 71 120 0 60 0 0 1 1 0 0 0 1 0 48989.dat
+1 71 120 0 -60 0 0 1 1 0 0 0 1 0 48989.dat
+0 STEP
+0 // step 3: 2 friction pins up in the cross blocks' outer end holes
+1 0 120 -10 80 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 120 -10 -80 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // step 4: azure 15x11 frame (origin); cross block pins in its +x side holes z=+-40, +-80
+1 322 0 0 0 1 0 0 0 1 0 0 0 1 39790.dat
+0 STEP
+0 // step 5: 5 friction pins: 2 out of each short side (x=40, 80), 1 inward at +x side z=0
+1 0 40 0 150 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 40 0 -150 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 80 0 150 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 80 0 -150 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 90 0 0 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 6: 2x (white cross block 1x3 axle/pin/axle + blue axle pin in one end)
+1 15 100 -20 120 0 0 1 1 0 0 0 1 0 32184.dat
+1 1 100 -10 100 0 1 0 -1 0 0 0 0 1 43093.dat
+1 15 100 -20 -120 0 0 1 1 0 0 0 1 0 32184.dat
+1 1 100 -10 -100 0 1 0 -1 0 0 0 0 1 43093.dat
+0 STEP
+0 // step 7: white blocks on the +x side's corners (pins in holes z=+-100); 6 pins up
+1 0 -100 -10 140 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 -100 -10 100 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 60 -10 140 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 -100 -10 -140 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 -100 -10 -100 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 60 -10 -140 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // step 8: medium angular motor (output up, body to -z) + 2 blue axle pins in its -x face
+1 322 120 -40 60 -1 0 0 0 1 0 0 0 -1 54696p01.dat
+1 1 90 -20 80 -1 0 0 0 1 0 0 0 -1 43093.dat
+1 1 90 -20 -80 -1 0 0 0 1 0 0 0 -1 43093.dat
+0 STEP
+0 // step 9: blue and green cable clips on the axle pins
+1 1 80 -20 80 0 0 1 0 1 0 -1 0 0 49283.dat
+1 2 80 -20 -80 0 0 1 0 1 0 -1 0 0 49283.dat
+0 STEP
+0 // step 10: motor onto the frame (bottom holes on the step 3 pins); no new parts
+0 STEP
+0 // step 11: magenta 3x3 connector block + 4 friction pins in its corner holes
+1 26 120 -80 0 1 0 0 0 1 0 0 0 1 39793.dat
+1 0 90 -80 20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 90 -80 -20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 150 -80 20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 150 -80 -20 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 12: grey H-beam on the -x pins + blue axle pin in its top middle hole
+0 !SS ANGLED
+1 71 80 -40 0 0 1 0 0 0 1 1 0 0 14720.dat
+1 1 70 -80 0 -1 0 0 0 1 0 0 0 -1 43093.dat
+0 STEP
+0 // step 13: red cable clip on the axle pin
+1 4 60 -80 0 0 0 1 0 1 0 -1 0 0 49283.dat
+0 STEP
+0 // step 14: block onto the motor top (H-beam bottom on the step 5 pin); no new parts
+0 STEP
+0 // step 15: (view turned) 2nd H-beam on the +x pins; its bottom takes the step 1 pins
+0 !SS ANGLED
+1 71 160 -40 0 0 1 0 0 0 1 1 0 0 14720.dat
+0 STEP
+0 // step 16: colour sensor (lens down) + 2 blue 3L pins up (right)
+1 15 180 -20 -80 0 -1 0 0 0 -1 1 0 0 37308.dat
+1 1 180 -40 -60 0 -1 0 1 0 0 0 0 1 6558.dat
+1 1 180 -40 -100 0 -1 0 1 0 0 0 0 1 6558.dat
+0 STEP
+0 // step 17: grey cross block 1x3 with 4 pins on the sensor's side
+1 71 180 -20 -120 0 1 0 -1 0 0 0 0 1 48989.dat
+0 STEP
+0 // step 18: ball castor (azure H-beam with socket) + white ball
+0 !SS ANGLED
+1 322 160 -20 -140 0 0 1 0 1 0 -1 0 0 39370.dat
+1 15 160 24 -140 1 0 0 0 1 0 0 0 1 52629.dat
+0 STEP
+0 // step 19: castor onto the cross block's pins; no new parts
+0 STEP
+0 // step 20: 2 friction pins in the castor's rear column, top + bottom
+1 0 120 -40 -150 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 120 0 -150 0 0 1 0 1 0 -1 0 0 61332.dat
+0 STEP
+0 // step 21: azure 3x5 L-beam on those pins (corner down, short arm up)
+0 !SS ANGLED
+1 322 40 0 -160 0 0 1 -1 0 0 0 -1 0 32526.dat
+0 STEP
+0 // step 22: onto the frame (L holes x=40, 80 on step 5 pins); no new parts
+0 STEP
+0 // step 23: colour sensor (lens down) + 2 blue 3L pins up (left)
+1 15 180 -20 80 0 1 0 0 0 -1 -1 0 0 37308.dat
+1 1 180 -40 60 0 -1 0 1 0 0 0 0 1 6558.dat
+1 1 180 -40 100 0 -1 0 1 0 0 0 0 1 6558.dat
+0 STEP
+0 // step 24: grey cross block 1x3 with 4 pins on the sensor's side
+1 71 180 -20 120 0 1 0 -1 0 0 0 0 1 48989.dat
+0 STEP
+0 // step 25: ball castor (azure H-beam with socket) + white ball
+0 !SS ANGLED
+1 322 160 -20 140 0 0 1 0 1 0 -1 0 0 39370.dat
+1 15 160 24 140 1 0 0 0 1 0 0 0 1 52629.dat
+0 STEP
+0 // step 26: castor onto the cross block's pins; no new parts
+0 STEP
+0 // step 27: 2 friction pins in the castor's rear column, top + bottom
+1 0 120 -40 150 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 120 0 150 0 0 1 0 1 0 -1 0 0 61332.dat
+0 STEP
+0 // step 28: azure 3x5 L-beam on those pins (corner down, short arm up)
+0 !SS ANGLED
+1 322 40 0 160 0 0 1 -1 0 0 0 -1 0 32526.dat
+0 STEP
+0 // step 29: onto the frame (L holes x=40, 80 on step 5 pins); no new parts
+0 STEP
+0 // step 30: black 15L beam on the 4 blue pins (they stay 1 stud proud of it)
+1 0 180 -40 0 1 0 0 0 1 0 0 0 1 32278.dat
+0 STEP
+0 // step 31: 2 yellow 2x4 axle-hole bricks, each with 2 red axle pins (holes 1, 3)
+1 14 160 -76 -140 1 0 0 0 1 0 0 0 1 39789.dat
+1 4 140 -40 -140 0 1 0 -1 0 0 0 0 1 11214.dat
+1 4 180 -40 -140 0 1 0 -1 0 0 0 0 1 11214.dat
+1 14 160 -76 140 1 0 0 0 1 0 0 0 1 39789.dat
+1 4 140 -40 140 0 1 0 -1 0 0 0 0 1 11214.dat
+1 4 180 -40 140 0 1 0 -1 0 0 0 0 1 11214.dat
+0 STEP
+0 // step 32: black 1L round beam as a spacer on the inner red pin of each brick
+1 0 140 -40 -140 1 0 0 0 1 0 0 0 1 18654.dat
+1 0 140 -40 140 1 0 0 0 1 0 0 0 1 18654.dat
+0 STEP
+0 // step 33: bricks onto the front corners (pins into castor tops); no new parts
+0 STEP
+0 // step 34: 2 magenta 3x3 connector blocks standing, each with 2 friction pins up
+1 26 180 -80 -80 0 1 0 1 0 0 0 0 -1 39793.dat
+1 0 180 -110 -60 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 180 -110 -100 0 -1 0 1 0 0 0 0 1 61332.dat
+1 26 180 -80 80 0 1 0 1 0 0 0 0 -1 39793.dat
+1 0 180 -110 60 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 180 -110 100 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // step 35: uprights onto the blue pins' tops; no new parts
+0 STEP
+0 // step 36: view turned back; no new parts
+0 STEP
+0 // step 37: grey 28-tooth gear + 2 friction pins in two neighbouring pin holes
+1 71 120 -100 60 1 0 0 0 0 -1 0 1 0 46372.dat
+1 0 140 -90 60 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 120 -90 80 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // step 38: gear onto the motor's output disc (axle hole over the output); no new parts
+0 STEP
+0 NOFILE
+0 FILE adb-side-l.ldr
+0 adb-side-l
+0 Name: adb-side-l.ldr
+0 Author: Brickpilot
+0 // ADB right side (book 2)
+0 // step 1: large angular motor; 5 black pins: 2 in its front face, 3 in side x = +50
+1 322 0 0 0 1 0 0 0 1 0 0 0 1 54675.dat
+1 0 -40 0 -30 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 40 0 -30 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 50 20 -20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 50 20 100 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 50 20 140 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 2: 7x5 frame flat on the two front pins
+1 0 0 0 -80 0 0 1 0 1 0 -1 0 0 64179.dat
+0 STEP
+0 // step 3: 2 black pins up in the hub, grey 3L stop-bush pin up in the frame, 2 blue 3L pins out of the frame's far side
+1 71 60 -20 -120 0 -1 0 1 0 0 0 0 1 32054.dat
+1 1 -40 0 -140 0 0 1 0 1 0 -1 0 0 6558.dat
+1 1 0 0 -140 0 0 1 0 1 0 -1 0 0 6558.dat
+0 STEP
+0 // step 4: wheel 49295p01 flat on the hub pins
+0 STEP
+0 // step 5: 2 blue 3L pins down through the wheel into the hub, 1L sticking up
+0 STEP
+0 // step 6: magenta 3x3 connector block on the two blue pins
+0 STEP
+0 // step 7: arch 1 sub-assembly: 5L axle through a cross block
+1 71 0 -20 -140 1 0 0 0 1 0 0 0 1 32073.dat
+1 0 -40 -20 -140 1 0 0 0 1 0 0 0 1 6536.dat
+0 STEP
+0 // step 8: double-bent beam on the axle, second cross block
+0 !SS ANGLED
+1 0 -20 -100 -140 0 1 0 1 0 0 0 0 -1 32009.dat
+1 0 0 -20 -140 1 0 0 0 1 0 0 0 1 6536.dat
+0 STEP
+0 // step 9: grey cross block with 4 pins on the beam, yellow 3L axle in the arm's end
+1 71 0 -100 -20 0 0 1 1 0 0 0 1 0 48989.dat
+1 14 0 -100 20 1 0 0 0 1 0 0 0 1 4519.dat
+0 STEP
+0 // step 10: second double-bent beam
+0 !SS ANGLED
+1 0 20 -100 -140 0 1 0 1 0 0 0 0 -1 32009.dat
+0 STEP
+0 // step 11: third cross block on the axle
+1 0 40 -20 -140 1 0 0 0 1 0 0 0 1 6536.dat
+0 STEP
+0 // step 12: grey 3L stop-bush pin in its pin hole, bush toward -z
+1 71 40 0 -140 0 0 -1 0 1 0 1 0 0 32054.dat
+0 STEP
+0 // step 13: arch 1 onto the blue pins; push the stop-bush pin into the frame
+0 STEP
+0 // step 14: black 4L axle down through the arch into the wheel (the wheel's axle)
+0 STEP
+0 // step 15: (turn around) 2 black pins in the motor's back face
+1 0 40 0 150 0 0 1 0 1 0 -1 0 0 61332.dat
+1 0 -40 0 150 0 0 1 0 1 0 -1 0 0 61332.dat
+0 STEP
+0 // step 16: arch 2 sub-assembly: 2 blue 3L pins in a 3x2 cross block
+1 71 -20 -40 160 0 0 1 1 0 0 0 1 0 63869.dat
+1 1 0 -60 180 1 0 0 0 1 0 0 0 1 6558.dat
+1 1 0 -40 180 1 0 0 0 1 0 0 0 1 6558.dat
+0 STEP
+0 // step 17: double-bent beam on the pins
+0 !SS ANGLED
+1 0 0 -100 180 0 -1 0 1 0 0 0 0 1 32009.dat
+0 STEP
+0 // step 18: second 3x2 cross block
+1 71 20 -40 160 0 0 1 1 0 0 0 1 0 63869.dat
+0 STEP
+0 // step 19: 2 red axle pins, axle end up in the cross blocks' bushes
+1 4 -20 -20 160 0 1 0 -1 0 0 0 0 1 11214.dat
+1 4 20 -20 160 0 1 0 -1 0 0 0 0 1 11214.dat
+0 STEP
+0 // step 20: 5x3 H-beam on the red pins
+0 !SS ANGLED
+1 71 0 -20 160 0 0 1 1 0 0 0 1 0 14720.dat
+0 STEP
+0 // step 21: yellow 3L beam on the red pins' ends
+1 14 0 0 160 0 0 1 0 1 0 -1 0 0 32523.dat
+0 STEP
+0 // step 22: arch 2 onto the motor's back-face pins; push the yellow axle through
+0 STEP
+0 // step 23: magenta cable clip on a blue axle pin
+1 1 -40 30 0 0 1 0 -1 0 0 0 0 1 43093.dat
+1 26 -40 40 0 0 -1 0 0 0 1 -1 0 0 49283.dat
+0 STEP
+0 // step 24: (turn over) clip into the motor's bottom face
+0 STEP
+0 NOFILE
+0 FILE wheel-l.ldr
+0 wheel-l
+0 Name: wheel-l.ldr
+0 Author: Brickpilot
+0 // wheel and the parts that turn with it, origin on the axle at the wheel centre
+1 0 -10 0 20 -1 0 0 0 1 0 0 0 -1 61332.dat
+1 0 -10 0 -20 -1 0 0 0 1 0 0 0 -1 61332.dat
+0 !SS ANGLED
+1 0 0 0 0 0 0 -1 -1 0 0 0 1 0 49295p01.dat
+1 1 0 20 0 -1 0 0 0 1 0 0 0 -1 6558.dat
+1 1 0 -20 0 -1 0 0 0 1 0 0 0 -1 6558.dat
+1 26 20 0 0 0 -1 0 0 0 -1 1 0 0 39793.dat
+1 0 10 0 0 -1 0 0 0 1 0 0 0 -1 3705.dat
+0 NOFILE
+0 FILE adb-side-r.ldr
+0 adb-side-r
+0 Name: adb-side-r.ldr
+0 Author: Brickpilot
+0 // ADB left side (book 3)
+0 // step 1: large angular motor; 5 black pins: 2 in its front face, 3 in side x = +50
+1 322 0 0 0 1 0 0 0 1 0 0 0 1 54675.dat
+1 0 40 0 -30 0 0 -1 0 1 0 1 0 0 61332.dat
+1 0 -40 0 -30 0 0 -1 0 1 0 1 0 0 61332.dat
+1 0 -50 20 -20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 -50 20 100 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 -50 20 140 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 2: 7x5 frame flat on the two front pins
+1 0 0 0 -80 0 0 -1 0 1 0 1 0 0 64179.dat
+0 STEP
+0 // step 3: 2 black pins up in the hub, grey 3L stop-bush pin up in the frame, 2 blue 3L pins out of the frame's far side
+1 71 -60 -20 -120 0 1 0 1 0 0 0 0 -1 32054.dat
+1 1 40 0 -140 0 0 1 0 1 0 -1 0 0 6558.dat
+1 1 0 0 -140 0 0 1 0 1 0 -1 0 0 6558.dat
+0 STEP
+0 // step 4: wheel 49295p01 flat on the hub pins
+0 STEP
+0 // step 5: 2 blue 3L pins down through the wheel into the hub, 1L sticking up
+0 STEP
+0 // step 6: magenta 3x3 connector block on the two blue pins
+0 STEP
+0 // step 7: arch 1 sub-assembly: 5L axle through a cross block
+1 71 0 -20 -140 1 0 0 0 1 0 0 0 1 32073.dat
+1 0 40 -20 -140 1 0 0 0 1 0 0 0 1 6536.dat
+0 STEP
+0 // step 8: double-bent beam on the axle, second cross block
+0 !SS ANGLED
+1 0 20 -100 -140 0 1 0 1 0 0 0 0 -1 32009.dat
+1 0 0 -20 -140 1 0 0 0 1 0 0 0 1 6536.dat
+0 STEP
+0 // step 9: grey cross block with 4 pins on the beam, yellow 3L axle in the arm's end
+1 71 0 -100 -20 0 0 -1 -1 0 0 0 1 0 48989.dat
+1 14 0 -100 20 1 0 0 0 1 0 0 0 1 4519.dat
+0 STEP
+0 // step 10: second double-bent beam
+0 !SS ANGLED
+1 0 -20 -100 -140 0 1 0 1 0 0 0 0 -1 32009.dat
+0 STEP
+0 // step 11: third cross block on the axle
+1 0 -40 -20 -140 1 0 0 0 1 0 0 0 1 6536.dat
+0 STEP
+0 // step 12: grey 3L stop-bush pin in its pin hole, bush toward -z
+1 71 -40 0 -140 0 0 -1 0 1 0 1 0 0 32054.dat
+0 STEP
+0 // step 13: arch 1 onto the blue pins; push the stop-bush pin into the frame
+0 STEP
+0 // step 14: black 4L axle down through the arch into the wheel (the wheel's axle)
+0 STEP
+0 // step 15: (turn around) 2 black pins in the motor's back face
+1 0 -40 0 150 0 0 -1 0 1 0 1 0 0 61332.dat
+1 0 40 0 150 0 0 -1 0 1 0 1 0 0 61332.dat
+0 STEP
+0 // step 16: arch 2 sub-assembly: 2 blue 3L pins in a 3x2 cross block
+1 71 20 -40 160 0 0 1 1 0 0 0 1 0 63869.dat
+1 1 0 -60 180 -1 0 0 0 1 0 0 0 -1 6558.dat
+1 1 0 -40 180 -1 0 0 0 1 0 0 0 -1 6558.dat
+0 STEP
+0 // step 17: double-bent beam on the pins
+0 !SS ANGLED
+1 0 0 -100 180 0 -1 0 1 0 0 0 0 1 32009.dat
+0 STEP
+0 // step 18: second 3x2 cross block
+1 71 -20 -40 160 0 0 1 1 0 0 0 1 0 63869.dat
+0 STEP
+0 // step 19: 2 red axle pins, axle end up in the cross blocks' bushes
+1 4 20 -20 160 0 -1 0 -1 0 0 0 0 -1 11214.dat
+1 4 -20 -20 160 0 -1 0 -1 0 0 0 0 -1 11214.dat
+0 STEP
+0 // step 20: 5x3 H-beam on the red pins
+0 !SS ANGLED
+1 71 0 -20 160 0 0 -1 1 0 0 0 -1 0 14720.dat
+0 STEP
+0 // step 21: yellow 3L beam on the red pins' ends
+1 14 0 0 160 0 0 -1 0 1 0 1 0 0 32523.dat
+0 STEP
+0 // step 22: arch 2 onto the motor's back-face pins; push the yellow axle through
+0 STEP
+0 // step 23: yellow cable clip on a blue axle pin
+1 1 40 30 0 0 -1 0 -1 0 0 0 0 -1 43093.dat
+1 14 40 40 0 0 1 0 0 0 1 1 0 0 49283.dat
+0 STEP
+0 // step 24: (turn over) clip into the motor's bottom face
+0 STEP
+0 NOFILE
+0 FILE wheel-r.ldr
+0 wheel-r
+0 Name: wheel-r.ldr
+0 Author: Brickpilot
+0 // wheel and the parts that turn with it, origin on the axle at the wheel centre
+1 0 10 0 20 -1 0 0 0 1 0 0 0 -1 61332.dat
+1 0 10 0 -20 -1 0 0 0 1 0 0 0 -1 61332.dat
+0 !SS ANGLED
+1 0 0 0 0 0 0 1 1 0 0 0 1 0 49295p01.dat
+1 1 0 20 0 1 0 0 0 1 0 0 0 1 6558.dat
+1 1 0 -20 0 1 0 0 0 1 0 0 0 1 6558.dat
+1 26 -20 0 0 0 1 0 0 0 -1 -1 0 0 39793.dat
+1 0 -10 0 0 -1 0 0 0 1 0 0 0 -1 3705.dat
+0 NOFILE
+0 FILE adb-rear.ldr
+0 adb-rear
+0 Name: adb-rear.ldr
+0 Author: Brickpilot
+0 // step 1: 9L beam + two 1x3 cross blocks with 4 pins (pins in beam holes 1,3 and 7,9)
+1 0 -20 40 60 0 -1 0 1 0 0 0 0 1 40490.dat
+1 71 0 40 0 0 0 1 1 0 0 0 1 0 48989.dat
+1 71 0 40 120 0 0 1 1 0 0 0 1 0 48989.dat
+0 STEP
+0 // step 2: second 9L beam on the other pins of the cross blocks
+1 0 20 40 60 0 -1 0 1 0 0 0 0 1 40490.dat
+0 STEP
+0 // step 3: 2 pins up, in the outer end holes of the cross blocks
+1 0 0 30 -20 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 0 30 140 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // step 4: 4 pins in the outer faces of both 9L beams, holes 4 and 6
+1 0 -30 40 40 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 -30 40 80 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 30 40 40 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 30 40 80 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 5: medium angular motor on the two upright pins (origin of this frame)
+1 322 0 0 0 1 0 0 0 1 0 0 0 1 54696p01.dat
+0 STEP
+0 // step 6: 4 pins in the motor's -x side, front and back end holes
+1 0 -30 -20 -20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 -30 -20 140 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 -30 20 -20 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 -30 20 140 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 7: magenta 3x3 connector block with 4 pins in its side holes
+1 26 0 -40 60 1 0 0 0 1 0 0 0 1 39793.dat
+1 0 -30 -40 40 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 -30 -40 80 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 30 -40 40 1 0 0 0 1 0 0 0 1 61332.dat
+1 0 30 -40 80 1 0 0 0 1 0 0 0 1 61332.dat
+0 STEP
+0 // step 8: grey 5x3 H-beam on the block's -x pins
+1 71 -40 0 60 0 1 0 0 0 1 1 0 0 14720.dat
+0 STEP
+0 // step 9: block on top of the motor behind the hub; H-beam's lower bar on the beam pins
+0 STEP
+0 // step 10 (turned around): second H-beam on the +x side
+1 71 40 0 60 0 1 0 0 0 1 1 0 0 14720.dat
+0 STEP
+0 // step 11: 4 blue axle pins into 4 grey long pins with stop bush
+1 1 30 -20 -20 1 0 0 0 1 0 0 0 1 43093.dat
+1 71 60 -20 -20 1 0 0 0 1 0 0 0 1 32054.dat
+1 1 30 -20 140 1 0 0 0 1 0 0 0 1 43093.dat
+1 71 60 -20 140 1 0 0 0 1 0 0 0 1 32054.dat
+1 1 30 20 -20 1 0 0 0 1 0 0 0 1 43093.dat
+1 71 60 20 -20 1 0 0 0 1 0 0 0 1 32054.dat
+1 1 30 20 140 1 0 0 0 1 0 0 0 1 43093.dat
+1 71 60 20 140 1 0 0 0 1 0 0 0 1 32054.dat
+0 STEP
+0 // step 12: the 4 pin pairs into the motor's +x side, front and back end holes
+0 STEP
+0 // step 13: two 9L beams on the grey long pins
+1 0 60 -20 60 0 -1 0 1 0 0 0 0 1 40490.dat
+1 0 60 20 60 0 -1 0 1 0 0 0 0 1 40490.dat
+0 STEP
+0 // step 14: blue axle pin into an azure 2L liftarm
+1 1 70 -20 80 1 0 0 0 1 0 0 0 1 43093.dat
+1 322 80 -20 80 0 1 0 0 0 1 1 0 0 60483.dat
+0 STEP
+0 // step 15: liftarm on the upper 9L beam, hole 6 (cable guide), hanging down
+0 STEP
+0 // step 16: two white 1x3 axle/pin/axle blocks, each with two yellow 3L axles
+1 15 -40 20 -20 0 0 1 1 0 0 0 1 0 32184.dat
+1 14 -40 0 -40 0 -1 0 1 0 0 0 0 1 4519.dat
+1 14 -40 0 0 0 -1 0 1 0 0 0 0 1 4519.dat
+1 15 -40 20 140 0 0 1 1 0 0 0 1 0 32184.dat
+1 14 -40 0 120 0 -1 0 1 0 0 0 0 1 4519.dat
+1 14 -40 0 160 0 -1 0 1 0 0 0 0 1 4519.dat
+0 STEP
+0 // step 17: grey 3x2 axle/triple-pin blocks on the outer axles, azure 2L on the inner axles
+1 71 -40 0 -40 0 0 -1 1 0 0 0 -1 0 63869.dat
+1 322 -40 0 0 0 0 -1 0 1 0 1 0 0 60483.dat
+1 71 -40 0 160 0 0 1 1 0 0 0 1 0 63869.dat
+1 322 -40 0 120 0 0 -1 0 1 0 1 0 0 60483.dat
+0 STEP
+0 // step 18: second white 1x3 block on top of each axle pair
+1 15 -40 -20 -20 0 0 1 1 0 0 0 1 0 32184.dat
+1 15 -40 -20 140 0 0 1 1 0 0 0 1 0 32184.dat
+0 STEP
+0 // step 19: both stacks onto the motor's -x pins of step 6
+0 STEP
+0 // step 20: azure 13L beam with 2 blue 3L pins in holes 4 and 10
+1 322 -60 20 60 1 0 0 0 1 0 0 0 1 41239.dat
+1 1 -60 0 0 0 -1 0 1 0 0 0 0 1 6558.dat
+1 1 -60 0 120 0 -1 0 1 0 0 0 0 1 6558.dat
+0 STEP
+0 // step 21: 13L beam under the stacks, pins up through the azure liftarms
+0 STEP
+0 // step 22: second azure 13L beam on top of the pins
+1 322 -60 -20 60 1 0 0 0 1 0 0 0 1 41239.dat
+0 STEP
+0 // step 23: 2 yellow round pin joiners, a pin in each end
+1 14 -60 -50 -40 0 -1 0 1 0 0 0 0 1 62462.dat
+1 0 -60 -30 -40 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 -60 -70 -40 0 -1 0 1 0 0 0 0 1 61332.dat
+1 14 -60 -50 160 0 -1 0 1 0 0 0 0 1 62462.dat
+1 0 -60 -30 160 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 -60 -70 160 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // step 24: joiners upright in holes 2 and 12 of the upper 13L beam
+0 STEP
+0 // step 25: grey 28T gear with 2 pins in opposite holes
+1 71 0 -60 0 1 0 0 0 0 -1 0 1 0 46372.dat
+1 0 -20 -50 0 0 -1 0 1 0 0 0 0 1 61332.dat
+1 0 20 -50 0 0 -1 0 1 0 0 0 0 1 61332.dat
+0 STEP
+0 // step 26: gear pinned onto the motor hub
+0 STEP
+0 // step 27: magenta 11x7 open frame, 2 red long pins with stop bush in the -x side, holes 2 and 4
+1 26 0 -80 60 1 0 0 0 1 0 0 0 1 39794.dat
+1 4 -80 -80 20 1 0 0 0 1 0 0 0 1 32054.dat
+1 4 -80 -80 100 1 0 0 0 1 0 0 0 1 32054.dat
+0 STEP
+0 // step 28: 2 black axle pins (2L axle out) in the +x side, holes 1 and 5
+1 0 80 -80 -20 1 0 0 0 1 0 0 0 1 18651.dat
+1 0 80 -80 140 1 0 0 0 1 0 0 0 1 18651.dat
+0 STEP
+0 // step 29: frame on top: -x corner holes on the yellow joiners' pins
+0 STEP
+0 // step 30: two azure 7L beams, an axle pin in the end hole of each
+1 322 80 -20 -20 0 1 0 0 0 1 1 0 0 32524.dat
+1 0 100 40 -20 1 0 0 0 1 0 0 0 1 18651.dat
+1 322 80 -20 140 0 1 0 0 0 1 1 0 0 32524.dat
+1 0 100 40 140 1 0 0 0 1 0 0 0 1 18651.dat
+0 STEP
+0 // step 31 (turned around): 7L beams hang from the frame's axle pins, holes 4 and 6 on the grey pins
+0 STEP
+0 NOFILE

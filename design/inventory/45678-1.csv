@@ -1,0 +1,105 @@
+rb_part,name,colour,qty,ldraw_file,mapping
+11954,Technic Panel Curved 11 x 3 with 10 Pin Holes Through Panel Surface,Medium Azure,2,11954.dat,exact
+14720,Technic Beam 3 x 5 Thick [90° Offset Centre Beam Holes],Light Bluish Gray,4,14720.dat,exact
+14769pr0080,Tile Round 2 x 2 with Black Spiral Print,White,2,14769.dat,alias
+15458,Technic Panel 3 x 11 x 1,Black,2,15458.dat,exact
+15535,Tile Special Round 2 x 2 with Hole,Black,4,15535.dat,exact
+18575,Technic Gear 20 Tooth Double Bevel with Axle Hole Type 1 [+ Opening],Tan,3,18575.dat,exact
+18651,Technic Axle Pin 3L with Friction Ridges Lengthwise and 2L Axle,Black,15,18651.dat,exact
+18674,Plate Special Round 2 x 2 with Center Stud (Jumper Plate),White,2,18674.dat,exact
+23948,Technic Axle 11,Yellow,3,23948.dat,exact
+24309,Brick Curved 3 x 2 No Studs,Yellow,4,24309.dat,exact
+2815,Technic Wedge Belt Wheel Tire,Black,2,2815.dat,exact
+32005a,Technic Link 1 x 6 without Stoppers,Black,3,32005.dat,alias
+32009,Technic Beam 1 x 11.5 Double Bent Thick,Black,5,32009.dat,exact
+32013,Technic Axle and Pin Connector Angled #1,Light Bluish Gray,5,32013.dat,exact
+32014,Technic Axle and Pin Connector Angled #6 - 90°,Yellow,5,32014.dat,exact
+32034,Technic Axle and Pin Connector Angled #2 - 180°,Black,5,32034.dat,exact
+32054,"Technic Pin Long with Friction Ridges Lengthwise and Stop Bush [3 Lateral Holes, Big Pin Hole]",Light Bluish Gray,10,32054.dat,exact
+32062,Technic Axle 2 Notched,Red,12,32062.dat,exact
+32073,Technic Axle 5,Light Bluish Gray,6,32073.dat,exact
+32140,Technic Beam 2 x 4 L-Shape Thick,Yellow,5,32140.dat,exact
+32184,Technic Axle and Pin Connector Perpendicular 3L with Centre Pin Hole,White,4,32184.dat,exact
+32192,Technic Axle and Pin Connector Angled #4 - 135°,White,5,32192.dat,exact
+32270,Technic Gear 12 Tooth Double Bevel,Black,3,32270.dat,exact
+32271,Technic Beam 1 x 9 Bent (7 - 3) Thick,Yellow,4,32271.dat,exact
+32278,Technic Beam 1 x 15 Thick,Black,6,32278.dat,exact
+32316,Technic Beam 1 x 5 Thick,Magenta,5,32316.dat,exact
+32348,Technic Beam 1 x 7 Bent (4 - 4) Thick,Black,5,32348.dat,exact
+32498,Technic Gear 36 Tooth Double Bevel,Black,3,32498.dat,exact
+32523,Technic Beam 1 x 3 Thick,Yellow,8,32523.dat,exact
+32524,Technic Beam 1 x 7 Thick,Medium Azure,7,32524.dat,exact
+32525,Technic Beam 1 x 11 Thick,Magenta,5,32525.dat,exact
+32526,Technic Beam 3 x 5 L-Shape Thick,Medium Azure,5,32526.dat,exact
+3705,Technic Axle 4,Black,4,3705.dat,exact
+3707,Technic Axle 8,Black,6,3707.dat,exact
+3713,Technic Bush,Light Bluish Gray,10,3713.dat,exact
+37308,"Sensor, Color, SPIKE",White,1,37308.dat,exact
+37312,"Sensor, Force, SPIKE",White,1,37312.dat,exact
+37316,"Sensor, Distance, SPIKE",White,1,37316.dat,exact
+3738,Technic Plate 2 x 8 [7 Holes],Black,4,3738.dat,exact
+3749,Technic Axle Pin without Friction Ridges Lengthwise,Tan,30,3749.dat,exact
+39367pat0001,Wheel 57 x 14 with 4 Black Spokes with 2 Holes and Medium Azure Integral Tire,Black,4,39367p01.dat,alias
+39369,Technic Base Frame 11 x 19,Yellow,2,39369.dat,exact
+39370,Technic Beam 3 x 5 with Ball And Castor Joint,Medium Azure,1,39370.dat,exact
+3941,Brick Round 2 x 2 with Axle Hole,White,6,3941.dat,exact
+39789,Brick Special 2 x 4 with 3 Axle Holes,Blue,3,39789.dat,exact
+39789,Brick Special 2 x 4 with 3 Axle Holes,Green,3,39789.dat,exact
+39789,Brick Special 2 x 4 with 3 Axle Holes,Magenta,3,39789.dat,exact
+39789,Brick Special 2 x 4 with 3 Axle Holes,Red,3,39789.dat,exact
+39789,Brick Special 2 x 4 with 3 Axle Holes,Yellow,3,39789.dat,exact
+39790,Technic Beam Frame 11 x 15,Medium Azure,2,39790.dat,exact
+39793,Technic Connector Beam 3 x 3,Black,6,39793.dat,exact
+39793,Technic Connector Beam 3 x 3,Magenta,8,39793.dat,exact
+39794,Technic Beam Frame 7 x 11,Magenta,2,39794.dat,exact
+39881,"Cable, USB, SPIKE / Mindstorms Robot Inventor",White,1,,alias: not a model part
+4032a,Plate Round 2 x 2 with Axle Hole Type 1 (+ Opening),Medium Azure,6,4032a.dat,exact
+40490,Technic Beam 1 x 9 Thick,Black,5,40490.dat,exact
+41239,Technic Beam 1 x 13 Thick,Medium Azure,4,41239.dat,exact
+41749,"Brick Wedged, Curved 8 x 3 x 2 Open Right",Medium Azure,1,41749.dat,exact
+41750,"Brick Wedged, Curved 8 x 3 x 2 Open Left",Medium Azure,1,41750.dat,exact
+41751,Windscreen 8 x 6 x 2 Curved,Medium Azure,1,41751.dat,exact
+4185,Technic Wedge Belt Wheel [aka Pulley],Black,2,4185a.dat,moved
+4282,Plate 2 x 16,Magenta,2,4282.dat,exact
+44126,Brick Curved 6 x 2,Black,4,44126.dat,exact
+44294,Technic Axle 7,Yellow,6,44294.dat,exact
+44375b,Dish 6 x 6 Inverted (Radar) with Solid Studs,Trans-Clear,2,44375b.dat,exact
+4519,Technic Axle 3,Yellow,10,4519.dat,exact
+45590,Technic Axle Connector Double Flexible [Rubber],Black,6,45590.dat,exact
+45601,"Hub, Programmable, SPIKE 6-Port",Yellow,1,45601.dat,exact
+46372,Technic Gear 28 Tooth Double Bevel,Light Bluish Gray,3,46372.dat,exact
+48267,Technic Tooth 1 x 3 with Axle Hole [Hollow Underside],White,2,48267.dat,exact
+48989,Technic Pin Connector Hub Perpendicular 3L with 4 Pins,Light Bluish Gray,12,48989.dat,exact
+49283,Wire Clip with Axle Hole,Blue,3,49283.dat,exact
+49283,Wire Clip with Axle Hole,Green,3,49283.dat,exact
+49283,Wire Clip with Axle Hole,Magenta,3,49283.dat,exact
+49283,Wire Clip with Axle Hole,Medium Azure,2,49283.dat,exact
+49283,Wire Clip with Axle Hole,Red,3,49283.dat,exact
+49283,Wire Clip with Axle Hole,Yellow,3,49283.dat,exact
+52629,Ball 19mm,White,1,52629.dat,exact
+54187,"Storage Bin, Dacta, Medium [New Style]",Yellow,1,,alias: not a model part
+54190,"Storage Bin Lid, Dacta [For New Style Trays]",White,1,,alias: not a model part
+54675,"Motor, Large Angular, SPIKE, White Housing, White Wire",Medium Azure,1,54675.dat,exact
+54696,"Motor, Medium Servo SPIKE",Medium Azure,2,54696p01.dat,moved
+55422,"Battery Pack, Rechargeable, SPIKE, 7.3V",Yellow,1,,alias: not a model part
+55615,Technic Pin Connector Hub Perpendicular 3 x 3 Bent with 4 Pins (Pin Ridges Across Part),Light Bluish Gray,4,55615.dat,exact
+56903,Wheel 18 x 8 with Fake Bolts and Shallow Spokes and Axle Hole,White,3,56903.dat,exact
+57277,Sticker Sheet for Set 45678-1,[No Color/Any Color],1,,alias: not a model part
+57539,Flexible Ribbed Hose 8mm Ends 19L,Flat Silver,2,57539.dat,exact
+59443,Technic Axle Connector Smooth [with x Hole + Orientation],White,3,59443.dat,exact
+60483,Technic Beam 1 x 2 Thick with Pin Hole and Axle Hole,Medium Azure,4,60483.dat,exact
+60484,Technic Beam 3 x 3 T-Shape Thick,Black,5,60484.dat,exact
+60485,Technic Axle 9,Light Bluish Gray,6,60485.dat,exact
+61254,Tyre Offset Tread with Center Band 23 x 7,Black,3,61254.dat,exact
+61332,Technic Pin with Friction Ridges Lengthwise with No Center Slots,Black,92,61332.dat,exact
+62462,Technic Pin Connector Round [Slotted],Yellow,2,62462.dat,exact
+64179,Technic Beam Frame 5 x 7 with 3 x 5 Opening Thick,Black,2,64179.dat,exact
+64781,Technic Gear Rack 1 x 13 with Axle and Pin Holes,Black,2,64781.dat,exact
+6558,"Technic Pin Long with Friction Ridges Lengthwise, 2 Center Slots",Blue,14,6558.dat,exact
+66906,Technic Pin with Friction Ridges Lengthwise and Towball - Round Pin Hole,Black,6,66906.dat,exact
+85546,Technic Rubber Belt Large [33mm ID] [Round Cross Section],Yellow,4,85546.dat,exact
+85984,Brick Sloped 30° 1 x 2 x 2/3,Yellow,4,85984.dat,exact
+87082,Technic Pin Connector Hub with 2 Pins with Friction Ridges Lengthwise [Big Squared Pin Holes],Light Bluish Gray,2,87082.dat,exact
+902097,"Storage / Sorting Tray, SPIKE Prime, Upper Tray - 4 Cups [For New Style Storage Bins]",White,2,,alias: not a model part
+98138pr0062,"Tile Round 1 x 1 with Squinted Eye, Top Side Pupil Print",White,4,98138.dat,alias
+98138pr0076,Tile Round 1 x 1 with White Circle Print,Black,4,98138.dat,alias

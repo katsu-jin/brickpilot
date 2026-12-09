@@ -1,0 +1,11 @@
+{"world": {"walls": "arena3m", "crates": [[430, 0]]}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 60, "send": "C guard 0"}
+{"at": 100, "send": "A MOVE 140"}
+{"expect": "^E AUTO_DONE name=MOVE dist=1[34]\\d$", "within": 4000}
+{"at": 4000, "send": "G C"}
+{"expect": "^E GRAB_OK ga=\\d+$", "within": 2500}
+{"expect": "^T .* g=HOLD ", "within": 300}
+{"at": 7000, "send": "L 50"}
+{"expect": "^T .* lp=(4[7-9]|5[0-3]) .* g=HOLD ", "within": 2000}

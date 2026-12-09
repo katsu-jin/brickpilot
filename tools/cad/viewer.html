@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Brickpilot LDraw viewer. Served by tools/cad/render.mjs from the repo root.
+     ?model=/design/<part>/build/<name>.packed.mpd  [&manifest=...json] [&render=1]
+     Interactive: drag to turn, wheel to zoom, ←/→ to step. render=1 hides the controls
+     and exposes window.studio for the headless renderer. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brickpilot · LDraw viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e9ece3; font: 15px/1.4 system-ui, sans-serif; color: #1d2333; }
+  canvas { display: block; }
+  #cap { position: fixed; left: 20px; top: 16px; max-width: 46ch; }
+  #cap h1 { font-size: 18px; margin: 0 0 4px; font-weight: 650; }
+  #cap ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  #cap li { margin: 2px 0; }
+  #cap .sw { display: inline-block; width: 12px; height: 12px; border: 1px solid #0006; margin-right: 6px; vertical-align: -1px; }
+  #nav { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; }
+  #nav button { min-width: 48px; min-height: 48px; font: inherit; border: 1.5px solid #1d2333; background: #fff; border-radius: 6px; cursor: pointer; }
+  body.render #nav { display: none; }
+  #err { position: fixed; inset: 0; display: none; place-items: center; color: #b3261e; white-space: pre-wrap; padding: 24px; }
+</style>
+<script type="importmap">
+  { "imports": {
+      "three": "/app/node_modules/three/build/three.module.js",
+      "three/addons/": "/app/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="cap"></div>
+<div id="nav"><button id="prev" aria-label="Previous step">◀</button><button id="all" aria-label="Whole model">All</button><button id="next" aria-label="Next step">▶</button></div>
+<div id="err"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js';
+import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js';
+
+const q = new URLSearchParams(location.search);
+const RENDER = q.get('render') === '1';
+if (RENDER) document.body.classList.add('render');
+const cap = document.getElementById('cap');
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(RENDER ? 1 : devicePixelRatio);
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NoToneMapping;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe9ece3);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8580, 2.2));
+const key = new THREE.DirectionalLight(0xffffff, 2.0);
+scene.add(key);
+const camera = new THREE.PerspectiveCamera(24, innerWidth / innerHeight, 1, 100000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = !RENDER;
+
+// view directions in three space (after the LDraw -Y-up flip): x right, y up, +z = the model's front
+const VIEWS = { iso: [1, 0.85, 1.25], front: [0, 0.12, 1], side: [1, 0.12, 0], top: [0, 1, 0.0001], back: [-1, 0.85, -1.25] };
+
+let model, manifest = null, steps = 1, step = 0, box = new THREE.Box3();
+
+function fail(e) {
+  const el = document.getElementById('err');
+  el.style.display = 'grid';
+  el.textContent = 'Could not load the model.\n' + (e && e.message || e);
+  window.studio = { error: String(e && e.message || e) };
+}
+
+function frame(view = 'iso') {
+  const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
+  const r = Math.max(size.length() / 2, 40);
+  const dir = new THREE.Vector3(...(VIEWS[view] || VIEWS.iso)).normalize();
+  const dist = r / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.35 / camera.aspect : 1.05);
+  camera.position.copy(centre).addScaledVector(dir, dist);
+  camera.near = dist / 100; camera.far = dist * 10; camera.updateProjectionMatrix();
+  controls.target.copy(centre); controls.update();
+  key.position.copy(camera.position).add(new THREE.Vector3(r, r * 2, 0));
+}
+
+function colourCss(code) {
+  return (manifest && manifest.colours && manifest.colours[code]) || '#999';
+}
+
+function showStep(k) {
+  step = Math.max(0, Math.min(k, steps));  // steps = "all"
+  model.traverse(c => { if (c.userData.buildingStep !== undefined) c.visible = step === steps || c.userData.buildingStep <= step; });
+  const title = manifest ? manifest.title : '';
+  if (step === steps || !manifest) {
+    cap.innerHTML = `<h1>${title}</h1>${manifest ? `${manifest.total} parts · ${steps} steps` : ''}`;
+  } else {
+    const added = (manifest.steps[step] || []);
+    cap.innerHTML = `<h1>${title} · step ${step + 1} of ${steps}</h1>` +
+      `<ul>${added.map(p => `<li><span class="sw" style="background:${colourCss(p.colour)}"></span>${p.qty}× ${p.desc} <small>(${p.id}, ${p.colourName})</small></li>`).join('')}</ul>`;
+  }
+}
+
+async function main() {
+  const url = q.get('model');
+  if (!url) throw new Error('no ?model= given');
+  const mf = q.get('manifest');
+  if (mf) manifest = await (await fetch(mf)).json();
+  const loader = new LDrawLoader();
+  loader.setConditionalLineMaterial(LDrawConditionalLineMaterial);
+  loader.setPartsLibraryPath('/design/ldraw/ldraw/');
+  await loader.preloadMaterials('/design/ldraw/ldraw/LDConfig.ldr');
+  model = await loader.loadAsync(url);
+  model.rotation.x = Math.PI;  // LDraw is -Y up
+  scene.add(model);
+  model.updateMatrixWorld(true);
+  box.setFromObject(model);
+  steps = model.userData.numBuildingSteps || 1;
+  showStep(steps);
+  frame('iso');
+  window.studio = {
+    ready: true,
+    steps,
+    view(name) { frame(name); renderer.render(scene, camera); },
+    step(k) { showStep(k); renderer.render(scene, camera); },
+  };
+}
+
+document.getElementById('prev').onclick = () => showStep(step === steps ? steps - 1 : Math.max(0, step - 1));
+document.getElementById('next').onclick = () => showStep(Math.min(steps, step + 1));
+document.getElementById('all').onclick = () => showStep(steps);
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') document.getElementById('prev').click(); if (e.key === 'ArrowRight') document.getElementById('next').click(); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+main().catch(fail);
+</script>
+</body>
+</html>

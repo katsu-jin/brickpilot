@@ -1,0 +1,534 @@
+/* Sim page (T6.5, desktop): the bench logbook at desk scale. One run bar, the sheet everywhere else. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--t-md) / 1.4 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--ink);
+  scrollbar-color: var(--line) transparent;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sim {
+  display: grid;
+  grid-template-rows: 76px minmax(0, 1fr);
+  height: 100dvh;
+  min-width: 1100px;
+}
+
+/* ---- Run bar */
+.sim-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s3);
+  padding: var(--s2) var(--s4) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sim-brand {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  width: var(--gutter);
+  margin: calc(-1 * var(--s2)) 0 calc(-1 * var(--s3));
+  border-right: 1px solid var(--margin);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sim-field {
+  display: grid;
+  gap: 2px;
+}
+
+.sim-field > span,
+.sim-field > label {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sim-select,
+.sim-input {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.sim-select {
+  width: clamp(148px, 13vw, 220px);
+  padding: 0 34px 0 var(--s3);
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink) 50%),
+    linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position:
+    right 17px center,
+    right 12px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.sim-input {
+  padding: 0 var(--s3);
+  background: var(--ground);
+}
+
+.sim-name {
+  width: clamp(148px, 13vw, 220px);
+}
+
+.sim-seed-row {
+  display: flex;
+  gap: var(--s1);
+}
+
+.sim-seed .sim-input {
+  width: 96px;
+}
+
+.sim-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.sim-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sim-btn {
+  height: 40px;
+  padding: 0 var(--s4);
+  border-radius: var(--radius-sm);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background var(--fast) var(--ease-out),
+    transform 80ms var(--ease-out);
+}
+
+.sim-btn:active:not(:disabled),
+.sim-tool:active,
+.sim-seg button:active {
+  transform: scale(0.98);
+}
+
+.sim-run {
+  min-width: 112px;
+  border: 0;
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.sim-quiet {
+  border: 1px solid var(--line);
+  background: transparent;
+}
+
+.sim-quiet[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.sim-seg {
+  flex: none;
+  display: flex;
+  height: 40px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.sim-seg button {
+  min-width: 44px;
+  padding: 0 var(--s2);
+  border: 0;
+  background: transparent;
+  font-size: var(--t-sm);
+  font-weight: 650;
+  transition: background var(--fast) var(--ease-out);
+}
+
+.sim-seg button + button {
+  border-left: 1px solid var(--ink);
+}
+
+.sim-seg button[aria-checked='true'] {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.sim-seg button:focus-visible {
+  outline-offset: -4px;
+}
+
+.sim-seg button[aria-checked='true']:focus-visible {
+  outline-color: var(--accent-ink);
+}
+
+@media (hover: hover) {
+  .sim-run:hover {
+    background: #2c3448;
+  }
+
+  .sim-quiet:hover:not([aria-pressed='true']),
+  .sim-icon:hover,
+  .sim-seg button:hover:not([aria-checked='true']),
+  .sim-tool:hover:not([aria-pressed='true']),
+  .sim-fit:hover {
+    background: var(--panel-2);
+  }
+}
+
+.sim-clock {
+  margin-left: auto;
+  white-space: nowrap;
+  align-self: center;
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.sim-clock small {
+  margin-left: 3px;
+  font-size: var(--t-xs);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.sim-stop {
+  height: 48px;
+  min-width: 96px;
+  padding: 0 var(--s5);
+  border: 2px solid #9e241d;
+  border-radius: var(--radius);
+  background: var(--margin);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgb(120 30 24 / 0.25);
+}
+
+.sim-stop:disabled {
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .sim-stop:hover:not(:disabled) {
+    background: #ad2921;
+  }
+}
+
+/* ---- The sheet */
+.sim-sheet {
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.sim-canvas:active {
+  cursor: grabbing;
+}
+
+.is-editing .sim-canvas {
+  cursor: crosshair;
+}
+
+.sim-canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Edit mode: the tool column, standing on the sheet's left like the Map's column. */
+.sim-tools {
+  position: absolute;
+  top: var(--s4);
+  bottom: var(--s4);
+  left: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  width: 88px;
+}
+
+.sim-tools-gap {
+  flex: 1;
+}
+
+.sim-tool {
+  height: var(--touch);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ground);
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.sim-tool[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.sim-colour {
+  min-width: 0;
+  width: 88px;
+  padding-left: var(--s2);
+}
+
+/* The verdict note: top right, on a paper wash so the grid never runs through its words. */
+.sim-note {
+  position: absolute;
+  top: var(--s4);
+  right: var(--s4);
+  display: grid;
+  gap: var(--s2);
+  width: 320px;
+  padding: var(--s3) var(--s4) var(--s4);
+  border-top: 2px solid var(--ink);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  font-size: var(--t-sm);
+  color: var(--muted);
+}
+
+.sim-note:has(.is-pass) {
+  border-top-color: var(--ok);
+}
+
+.sim-note:has(.is-fail),
+.sim-note:has(.is-bad) {
+  border-top-color: var(--margin);
+}
+
+.sim-verdict {
+  font-size: var(--t-lg);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.sim-verdict.is-pass {
+  color: var(--ok);
+}
+
+.sim-verdict.is-fail {
+  color: var(--margin);
+}
+
+.sim-note p {
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.sim-note .sim-meta {
+  font-size: var(--t-xs);
+  color: var(--muted);
+}
+
+.sim-notice {
+  font-weight: 600;
+}
+
+.sim-notice.is-bad {
+  color: var(--margin);
+}
+
+.sim-script {
+  display: grid;
+  gap: var(--s1);
+  margin-top: var(--s2);
+}
+
+.sim-script span {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sim-script textarea {
+  resize: vertical;
+  min-height: 120px;
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--ground);
+  font: 400 var(--t-sm) / 1.55 var(--mono);
+}
+
+/* The foot: scale, counts, Truth and Fit, bottom left on a paper wash. */
+.sim-foot {
+  position: absolute;
+  left: var(--s4);
+  bottom: var(--s4);
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  padding: var(--s1) var(--s3);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  color: var(--muted);
+  font-size: var(--t-sm);
+}
+
+.is-editing .sim-foot {
+  left: calc(88px + 2 * var(--s4));
+}
+
+.sim-foot b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.sim-scale {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+
+.sim-scale i {
+  display: block;
+  height: 6px;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+}
+
+.sim-truth {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+.sim-switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  transition: background var(--fast) var(--ease-out);
+}
+
+.sim-switch span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    transform var(--fast) var(--ease-out),
+    background var(--fast) var(--ease-out);
+}
+
+.sim-truth[aria-checked='true'] .sim-switch {
+  background: var(--ink);
+}
+
+.sim-truth[aria-checked='true'] .sim-switch span {
+  background: var(--accent-ink);
+  transform: translateX(16px);
+}
+
+.sim-key {
+  width: 16px;
+  border-top: 2px dashed var(--info);
+}
+
+.sim-fit {
+  height: 32px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--t-sm);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0ms !important;
+  }
+}

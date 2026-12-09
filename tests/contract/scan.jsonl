@@ -1,0 +1,6 @@
+{"world": {"walls": "arena3m", "crates": [[400, 300]]}}
+{"at": 0, "host": true}
+{"at": 100, "send": "A SCAN"}
+{"expect": "^E AUTO_START name=SCAN$", "within": 50}
+{"expect": "^R h=-?\\d+ d=-?\\d+$", "within": 500}
+{"expect": "^E AUTO_DONE name=SCAN min_h=(2[7-9]|3\\d|4[0-6]) min_d=\\d+$", "within": 12000}

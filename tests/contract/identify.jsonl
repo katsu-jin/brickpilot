@@ -1,0 +1,5 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "?"}
+{"expect": "^I proto=1 build=MULE ver=\\S+ fw=\\S+ name=\\S+ ports=A:\\d+,B:\\d+,C:\\d+,D:\\d+,E:\\d+,F:\\d+ roles=\\S+ caps=\\S*drive\\S* cal=lift:\\w+,claw:\\w+$", "within": 200}
+{"expect": "^K hz=0 vmax=60 wmax=60 guard=1 stop=120 slow=350 gyro=1 grab=70 carry=35 lspd=120 ltgt=50 lkp=200 lkd=100 ledge=L lcol=GREEN wd=600 tilt=30 keep=0 rejoin=5000$", "within": 50}

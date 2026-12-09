@@ -1,0 +1,14 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 100, "send": "A MOVE 2000"}
+{"expect": "^E AUTO_START name=MOVE", "within": 200}
+{"expect": "^T .* a=MOVE v=[1-9]\\d* ", "within": 500}
+{"at": 700, "host": false}
+{"at": 1000}
+{"absent": "^T ", "within": 1000}
+{"at": 2000, "host": true}
+{"at": 2050, "send": "C hz 10"}
+{"expect": "^K hz=10$", "within": 100}
+{"expect": "^T .* m=MAN a=- v=0 w=0 x=([1-9]?\\d|[1-6]\\d\\d) ", "within": 300}
+{"absent": "^E AUTO_DONE", "within": 1000}

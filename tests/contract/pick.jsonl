@@ -1,0 +1,9 @@
+{"world": {"walls": "arena3m", "crates": [[400, 0]]}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 100, "send": "A PICK"}
+{"expect": "^E AUTO_START name=PICK$", "within": 50}
+{"expect": "^T .* m=AUTO a=PICK st=APPROACH ", "within": 5000}
+{"expect": "^E GRAB_OK ", "within": 15000}
+{"expect": "^E AUTO_DONE name=PICK$", "within": 5000}
+{"expect": "^T .* m=MAN a=- .* lp=3[3-7] .* g=HOLD ", "within": 300}

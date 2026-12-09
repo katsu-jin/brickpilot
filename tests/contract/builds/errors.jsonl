@@ -1,0 +1,10 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "Q"}
+{"expect": "^E ERR code=unknown_cmd cmd=Q$", "within": 100}
+{"at": 200, "send": "D x 0"}
+{"expect": "^E ERR code=bad_args cmd=D$", "within": 100}
+{"at": 350, "send": "C nokey 1"}
+{"expect": "^E ERR code=bad_args cmd=C$", "within": 100}
+{"at": 500, "send": "B 440 100 7777777777777777777777777777777777777777777777777"}
+{"expect": "^E ERR code=line_too_long ", "within": 100}

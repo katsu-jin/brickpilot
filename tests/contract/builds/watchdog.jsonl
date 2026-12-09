@@ -1,0 +1,6 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 100, "send": "D 30 0"}
+{"absent": "^E LINK_LOST", "within": 550}
+{"expect": "^E LINK_LOST age=\\d+$", "within": 900}
+{"absent": "^E LINK_LOST", "within": 1000}

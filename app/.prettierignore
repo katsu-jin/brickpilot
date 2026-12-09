@@ -1,0 +1,7 @@
+dist
+dev-dist
+playwright-report
+test-results
+coverage
+package-lock.json
+.impeccable

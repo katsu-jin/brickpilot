@@ -1,0 +1,37 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / app
+node_modules/
+app/dist/
+app/dev-dist/
+app/playwright-report/
+app/test-results/
+app/coverage/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
+
+# Note: hub/dist/mule.py is GENERATED but committed on purpose (it is what gets deployed).
+
+# impeccable runtime (screenshots, hook cache)
+.impeccable/review/
+.impeccable/hook.cache.json
+app/e2e/__screenshots__/
+
+# LEGO design: downloaded LDraw library and Rebrickable CSVs (make design-setup)
+design/ldraw/
+design/inventory/cache/
+design/*/build/
+design/*/renders/*-step-*.png

@@ -1,0 +1,8 @@
+{"world": {"walls": "arena3m"}}
+{"at": 0, "host": true}
+{"at": 50, "send": "C hz 10"}
+{"at": 100, "send": "G C"}
+{"expect": "^E GRAB_EMPTY ga=\\d+$", "within": 2500}
+{"expect": "^T .* g=CLOSED ", "within": 300}
+{"at": 3000, "send": "G O"}
+{"expect": "^T .* g=OPEN ", "within": 1000}
