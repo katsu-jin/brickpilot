@@ -316,3 +316,30 @@ def test_pack_inlines_every_referenced_file(lib, tmp_path):
     out = lib.pack(str(src), str(tmp_path / "p.packed.mpd"))
     text = open(out).read()
     assert "0 FILE p.ldr" in text and "0 FILE 32524.dat" in text
+
+
+def test_pack_lowres_swaps_in_cheaper_primitives(lib, tmp_path):
+    """The app's copy (pack-app) uses 8/x.dat over x.dat and 48/x.dat, else x.dat over 48/x.dat;
+    a primitive with no cheaper version stays as it is. Design renders keep the full detail."""
+    root = tmp_path / "ldraw"
+    for d in ("p/8", "p/48"):
+        (root / d).mkdir(parents=True)
+    tri = "3 16 0 0 0 1 0 0 0 1 0\n"
+    for name in ("p/4-4cyli.dat", "p/8/4-4cyli.dat", "p/48/4-4cyli.dat", "p/1-4edge.dat",
+                 "p/48/1-4edge.dat", "p/48/1-6edge.dat"):
+        (root / name).write_text("0 x\n" + tri)
+    ref = "1 16 0 0 0 1 0 0 0 1 0 0 0 1 "
+    (root / "parts" / "9.dat").write_text(
+        "0 Test\n" + ref + "4-4cyli.dat\n" + ref + "48\\4-4cyli.dat\n" + ref + "48\\1-4edge.dat\n"
+        + ref + "48\\1-6edge.dat\n"
+    )
+    lib = Library(root=str(root), cache=False)
+    m = Model("q")
+    m.place("9", 0, (0, 0, 0))
+    src = m.write(tmp_path / "q.mpd")
+    low = open(lib.pack(str(src), str(tmp_path / "low.mpd"), lowres=True)).read()
+    refs = [ln.split()[-1] for ln in low.splitlines() if ln.startswith("1 ") and "9.dat" not in ln]
+    assert refs == ["8/4-4cyli.dat", "8/4-4cyli.dat", "1-4edge.dat", "48/1-6edge.dat"]
+    assert "0 FILE 48/4-4cyli.dat" not in low and "0 FILE 4-4cyli.dat" not in low
+    full = open(lib.pack(str(src), str(tmp_path / "full.mpd"))).read()
+    assert "0 FILE 48/4-4cyli.dat" in full and " 8/" not in full

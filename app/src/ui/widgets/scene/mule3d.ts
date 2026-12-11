@@ -38,6 +38,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { LDrawLoader } from 'three/addons/loaders/LDrawLoader.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { bakeRigid } from './bake';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LDrawConditionalLineMaterial } from 'three/addons/materials/LDrawConditionalLineMaterial.js';
 import {
@@ -440,7 +441,25 @@ async function loadModel(base: string): Promise<Group> {
     const mat = (o as Partial<LineSegments>).material as { color?: Color } | undefined;
     if (mat?.color && mat.color.getHex() === 0x333333) mat.color.setHex(INK);
   });
+  bakeRigid(m, movers(m));
   return m;
+}
+
+/** The parts the scene turns (mountScene finds them by the same names). */
+function movers(m: Object3D): Object3D[] {
+  const out: Object3D[] = [];
+  const firsts = ['arm.ldr', 'jaw-a.ldr', 'jaw-b.ldr', 'wheel-l.ldr', 'wheel-r.ldr'];
+  const seen = new Set<string>();
+  m.traverse((o) => {
+    const n = o.name.toLowerCase();
+    const f = firsts.find((x) => n.endsWith(x));
+    if (f && !seen.has(f)) {
+      seen.add(f);
+      out.push(o);
+    }
+    if (n.endsWith('52629.dat')) out.push(o);
+  });
+  return out;
 }
 
 // ---------------------------------------------------------------- floor plan

@@ -39,6 +39,30 @@ test('3D: Demo opens Drive on the stand-in model, and it drives with the stick',
   const [l = 0, r = 0] = ((await gl.getAttribute('data-wheels')) ?? '0,0').split(',').map(Number);
   expect(l).toBeGreaterThan(1);
   expect(Math.abs(l - r)).toBeLessThan(0.5);
+  // Draw calls per frame while driving: the baked model draws in ~150; unbaked it was ~1,335,
+  // which a budget phone could not keep up with (bake.ts). Counted between two of our frames.
+  const draws = await page.evaluate(async () => {
+    const c = document.querySelector('[data-testid=scene-gl] canvas') as HTMLCanvasElement;
+    const gl = c.getContext('webgl2') as WebGL2RenderingContext;
+    const el = gl.drawElements;
+    const ar = gl.drawArrays;
+    let n = 0;
+    gl.drawElements = (...a) => (n++, el.apply(gl, a));
+    gl.drawArrays = (...a) => (n++, ar.apply(gl, a));
+    const frame = () => new Promise((res) => requestAnimationFrame(res));
+    const counts: number[] = [];
+    await frame();
+    for (let i = 0; i < 3; i++) {
+      n = 0;
+      await frame();
+      counts.push(n);
+    }
+    gl.drawElements = el;
+    gl.drawArrays = ar;
+    return Math.max(...counts);
+  });
+  expect(draws).toBeGreaterThan(0);
+  expect(draws).toBeLessThan(400);
   await page.mouse.up();
   expect(errors).toEqual([]);
 });

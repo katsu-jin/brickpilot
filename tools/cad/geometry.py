@@ -131,9 +131,18 @@ class Library:
             self._dirty = False
 
     # ------------------------------------------------------------ packing
-    def pack(self, mpd_path, out_path):
+    def lowres_name(self, ref):
+        base = ref[3:] if ref.startswith("48/") else ref
+        if "/" not in base and self.exists("8/" + base):
+            return "8/" + base
+        return base if base != ref and self.exists(base) else ref
+
+    def pack(self, mpd_path, out_path, lowres=False):
         """Write one .mpd holding the model plus every library file it references
-        (names lower-cased, forward slashes), for the three.js renderer and viewer."""
+        (names lower-cased, forward slashes), for the three.js renderer and viewer.
+        lowres: for the app's phone-sized view, use the 8-segment primitive 8/x.dat in place of
+        the 16-segment x.dat or 48-segment 48/x.dat where the library has one (same shape,
+        far fewer vertices), else the 16-segment x.dat in place of 48/x.dat."""
         main, files = read_mpd(mpd_path)
         out, done = [], set()
 
@@ -141,6 +150,8 @@ class Library:
             t = s.split(None, 14)
             if len(t) == 15 and t[0] == "1":
                 t[14] = norm_name(t[14])
+                if lowres:
+                    t[14] = self.lowres_name(t[14])
                 return " ".join(t)
             return s
 
@@ -225,7 +236,7 @@ DROP_META = ("0 //", "0 Author:", "0 !LICENSE", "0 !HISTORY", "0 !KEYWORDS", "0 
 
 def loader_name(name):
     """three's LDrawLoader looks up a reference to s/x.dat as parts/s/x.dat and 48/x.dat as
-    p/48/x.dat, so the embedded files must carry those names."""
+    p/48/x.dat, so the embedded files must carry those names (8/x.dat it looks up as is)."""
     if name.startswith("s/"):
         return "parts/" + name
     if name.startswith("48/"):
@@ -238,7 +249,7 @@ def pack_app(lib, mpd_path, out_dir, name):
     it uses and without comments, plus <name>-colours.ldr holding only the colours it uses."""
     os.makedirs(out_dir, exist_ok=True)
     tmp = os.path.join(out_dir, name + ".tmp")
-    lib.pack(mpd_path, tmp)
+    lib.pack(mpd_path, tmp, lowres=True)
     keep, codes = [], set()
     with open(tmp) as f:
         for ln in f:
